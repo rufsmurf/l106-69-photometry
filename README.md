@@ -1,6 +1,8 @@
 # L 106-69 (LHS 2757) | Request for independent southern photometry
 
-**20 December 2026 · Rufus Krauss · Preliminary observing note, v1**
+**20 December 2026 · Rufus Krauss · Preliminary observing note, v1.1**
+
+**Update · 20 December.** [Check the Gaia calculation](GAIA.md) or [download the code and input tables](https://github.com/rufsmurf/l106-69-photometry/raw/refs/heads/main/L106-69-Gaia-review.zip). The reanalysis excludes one flagged transit from the centroid fits. The observing request and the ASAS-SN measurements are unchanged. [Original note](https://github.com/rufsmurf/l106-69-photometry/blob/9b4c993f76cd63424b2e1766d630ca0d2f2d0b81/README.md)
 
 Can anyone check images from **16–20 December 2026** or obtain short pre-dawn sequences on successive mornings through 26 December? A single visit shows an excess in the combined light. Microlensing is one possible explanation. A flare or a local photometric artefact remains plausible.
 
@@ -30,7 +32,9 @@ The full export gives UTC in the jd column. The bjd column uses TDB. All nine ex
 
 [Klüter et al. (2018)](https://dc.g-vo.org/amlensing/q2/q/form) listed this pairing as event 5845300239052540416-16 with a very uncertain separation. [McGill et al. (2020)](https://academic.oup.com/mnrasl/article/498/1/L6/5865146) tabulated the same prediction. The Gaia DR2 background ID was 5845300239052538368.
 
-A preliminary fit to 29 shared [Gaia DR4 multi-peak scans](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) for 5845300239062160512 and 5845300239062160384 suggests two background light sources separated by about 154 mas at position angle 47° from the fainter to the brighter. These scans were excluded from the standard astrometric solution. Extrapolating the brighter peak separately suggests closest approach around 17–18 December. The miss distance is poorly constrained.
+The two Gaia DR4 entries 5845300239062160512 and 5845300239062160384 share 29 [multi-peak transits](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html). One was flagged as blended for both entries. The remaining 28 pairs suggest two background components separated by about 154 mas at J2017.5, at position angle 47° from the apparently fainter to the brighter. Gaia did not use these along-scan measurements in the standard astrometric solution.
+
+The [retrospective extrapolation](GAIA.md) places L 106-69 closest to the apparently brighter component around 17–18 December 2026. The estimated minimum separation of a few mas is model-dependent. These data do not establish that microlensing occurred.
 
 For an assumed foreground mass of 0.25 solar masses, parallax near 38 mas and a distant source, the Einstein radius is about 8.8 mas. A relative motion near 2.18 mas/day gives an Einstein crossing time of about four days. If lensing caused the excess, there may still be several per cent excess in g on 21 December. This is a conditional prediction, not a second detection.
 
