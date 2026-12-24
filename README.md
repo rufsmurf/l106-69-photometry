@@ -1,10 +1,14 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 24 December 2026 | Version 2.0 | Preliminary observing note**
+**Rufus Krauss | 24 December 2026 | Version 2.0.1 | Preliminary observing note**
 
-ASAS-SN recorded **29.8 ± 6.8% extra light in g on 18 December and 13.6 ± 3.7% on 21 December**. On 17 December the ATLAS orange differential flux rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%. Four fits to Gaia DR4 epoch data, assuming a two-component background object, place closest approach to component A on 17–18 December.
+ASAS-SN recorded **29.8 ± 6.8% extra light in g on 18 December and 13.6 ± 3.7% on 21 December**. On 17 December the ATLAS orange differential flux rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
 
-I suspect that L 106-69 magnified a background star. The timing and the measured increases are consistent with some of the lens models. A flare, other variability of the red dwarf or photometric errors remain possible.
+**The December microlensing hypothesis involves three stars.** L 106-69 is the nearby red dwarf that would act as the lens. Far behind it there are probably two stars close together on the sky, called A and B below. The pair is supported by individual Gaia measurements but is not proven.
+
+I suspect that L 106-69 passed almost directly in front of star A and magnified its light. In this interpretation, star B was too far from the lens on the sky to be magnified noticeably. Four fits to Gaia DR4 epoch data, which all assume that A and B are two separate stars, place L 106-69 closest to A on 17–18 December.
+
+The timing and the measured increases are consistent with some of the lens models. A flare, other variability of the red dwarf or photometric errors remain possible.
 
 I would particularly like to hear from anyone with images of this field taken between **10 and 31 December 2026**. Late January or February observations with the same equipment would provide a useful reference.
 
@@ -41,17 +45,17 @@ The epoch matters when identifying the star on archival images. At J2017.0 the f
 | Object | Release | Source ID |
 |---|---|---|
 | L 106-69, foreground star | DR2, DR3, DR4 | 5845300239052540416 |
-| Background object | DR2, DR3 | 5845300239052538368 |
-| Background component A, modelled source | DR4 main catalogue and epoch data | 5845300239062160512 |
-| Background component B | DR4 epoch data only | 5845300239062160384 |
+| Background object, listed as one source | DR2, DR3 | 5845300239052538368 |
+| Star A, the one that would be magnified | DR4 main catalogue and epoch data | 5845300239062160512 |
+| Star B, too far to the side | DR4 epoch data only | 5845300239062160384 |
 
 The foreground star is 2MASS 13335661-6753515. The background object is 2MASS 13335320-6753599 and has Gaia DR3 G = 15.76.
 
 ## Earlier predictions
 
-[Klüter et al. (2018)](https://dc.g-vo.org/amlensing/q2/q/form), A&A 620, A175, listed the pair as event 5845300239052540416-16. Their prediction from Gaia DR2 was 2026.91 ± 0.15, with a minimum separation of 15 ± 117 mas.
+[Klüter et al. (2018)](https://dc.g-vo.org/amlensing/q2/q/form), A&A 620, A175, listed L 106-69 and the background object as event 5845300239052540416-16. Their prediction from Gaia DR2 was 2026.91 ± 0.15, with a minimum separation of 15 ± 117 mas.
 
-[McGill et al. (2020)](https://academic.oup.com/mnrasl/article/498/1/L6/5865146), MNRAS 498, L6, included the pair from Klüter et al. It failed their own reliability criterion. The background object was brighter than G = 18 but had neither parallax nor proper motion in DR2 (Psi = 1.97).
+[McGill et al. (2020)](https://academic.oup.com/mnrasl/article/498/1/L6/5865146), MNRAS 498, L6, included this event from Klüter et al. It failed their own reliability criterion. The background object was brighter than G = 18 but had neither parallax nor proper motion in DR2 (Psi = 1.97).
 
 The prediction predates this work. The question here is whether the photometry during the passage shows the expected magnification.
 
@@ -114,15 +118,15 @@ ChatGPT used the first accepted reduction for its separate calculation. These re
 
 ## Comparison with the lens models
 
-The Gaia DR4 main catalogue has one entry for the background object, 5845300239062160512. Epoch data are also published under 5845300239062160384, which has no entry in the main catalogue. The evidence for two components comes from the individual along-scan measurements. After excluding one transit flagged as blended, 28 paired transits suggest a separation of about 154 mas at epoch 2017.5.
+The Gaia DR4 main catalogue has one entry for the background object, 5845300239062160512. Epoch data are also published under 5845300239062160384, which has no entry in the main catalogue. The evidence that there are two stars, A and B, comes from the individual along-scan measurements. After excluding one transit flagged as blended, 28 paired transits suggest a separation of about 154 mas between A and B at epoch 2017.5.
 
-Component A appears to supply about 55% of the background pair's light. The ground-based observations do not resolve the pair. Component B lies about 17 Einstein radii away from A and contributes very little magnification in these models.
+Star A appears to supply about 55% of the combined Gaia G light of A and B. The ground-based observations show L 106-69, A and B as one point of light. In these models L 106-69 passes almost directly in front of A. Star B lies about 17 Einstein radii away from A, so its light is hardly magnified.
 
 The assumed lens mass is 0.25 ± 0.03 solar masses. The corresponding Einstein radius is about 8.8 mas and the Einstein crossing time about four days.
 
-The estimated fractions of the total unresolved light supplied by component A are 14 ± 2% in g and 4.4 ± 0.6% in ATLAS orange. These are assumptions informed by Gaia photometry, with the two background components A and B assumed to have the same colour. They are not independent measurements of A in these filters. The orange fraction was estimated after seeing the ATLAS result.
+The estimated fractions of the total unresolved light supplied by star A are 14 ± 2% in g and 4.4 ± 0.6% in ATLAS orange. These are assumptions informed by Gaia photometry, with stars A and B assumed to have the same colour. They are not independent measurements of A in these filters. The orange fraction was estimated after seeing the ATLAS result.
 
-The four trajectories use two ways of measuring component A in Gaia DR4, each with its parallax either fixed at zero or fitted freely. The photometric measurements during the passage were not used to fit the trajectories.
+The four trajectories use two ways of measuring star A in Gaia DR4, each with its parallax either fixed at zero or fitted freely. The photometric measurements during the passage were not used to fit the trajectories.
 
 | Model | Gaia measurement | Source parallax | Closest approach, December 2026 (UTC) | Minimum separation |
 |---|---|---|---|---:|
@@ -152,7 +156,7 @@ Models 1 and 2 agree best with the observations. Model 4 agrees least well. The 
 
 ## What remains uncertain
 
-- The models depend on the background object being a close pair. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). If the object is nevertheless one star, the closest approach falls at a different time and lensing does not explain the extra light in December. That calculation is being rechecked and will be added later.
+- It is not proven that the background object is two stars. All four models depend on this. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). Taken at face value, the single-star catalogue solution places closest approach at a different time and predicts too little magnification to explain the extra light in December. That calculation is being rechecked and will be added later.
 - The December ASAS-SN measurements are provisional. The result on 18 December is sensitive to exposure selection.
 - There is no good ASAS-SN night between 30 August and 18 December 2026. The onset of the brightening is therefore poorly constrained.
 - Both surveys observed from the same site. The three measurements are on different nights and in two different filters.
@@ -210,7 +214,11 @@ python3 reproduce.py
 
 The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
 
-## Changes since version 1.1
+## Changes
+
+Version 2.0.1 only clarifies the wording. There are probably two background stars, A and B, and L 106-69 would have passed almost directly in front of A. No numbers changed.
+
+Changes from version 1.1 to 2.0:
 
 - Added the ASAS-SN observation of 21 December and the ATLAS observation of 17 December.
 - Added the historical nightly comparison and the comparison-star checks.
@@ -218,8 +226,8 @@ The calculation requires NumPy, SciPy and Astropy. Compare the output with `resu
 - Added a second analysis of the three nights and a comparison of the accepted ATLAS reductions.
 - Added predicted light changes for four Gaia trajectories, including the estimated contribution of the magnified source to the unresolved light.
 - Corrected the description of the background object: only one of the two DR4 source IDs is in the main catalogue.
-- Added that the pair does not meet the reliability criterion of McGill et al.
-- Added that lensing would not explain the December measurements if the background object is a single star. That calculation is being rechecked.
+- Added that the predicted event does not meet the reliability criterion of McGill et al.
+- Added that the single-star catalogue solution predicts too little magnification to explain the December measurements. That calculation is being rechecked.
 - Clarified the observing conditions and the limitations of the evidence.
 - Extended the request for archival images to 10-31 December and requested matching reference observations from late January 2027.
 

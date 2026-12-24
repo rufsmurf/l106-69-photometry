@@ -1,8 +1,10 @@
 # L 106-69 · How close was the apparent passage?
 
-Rufus Krauss · 24 December 2026 · Retrospective geometry check · Version 2.0
+Rufus Krauss · 24 December 2026 · Retrospective geometry check · Version 2.0.1
 
-**The centroid fits put closest approach on 18 December 2026.** A separate model of the Gaia images gives 17 December. Both use archival observations. Independent photometry would help test whether the excess light persisted. The calculations do not establish microlensing.
+Behind the nearby red dwarf L 106-69 there are probably two stars close together on the sky, A and B. This pair is not proven. The calculations below assume that it is real and ask how close L 106-69 came to star A. In these models, star B, about 154 mas from A, was too far from the lens on the sky to be magnified noticeably.
+
+**The centroid fits put closest approach to star A on 18 December 2026.** A separate model of the Gaia images gives 17 December. Both use archival observations. Independent photometry would help test whether the excess light persisted. The calculations do not establish microlensing.
 
 ## Model comparison
 
@@ -13,7 +15,7 @@ Rufus Krauss · 24 December 2026 · Retrospective geometry check · Version 2.0
 | Image model, 100 transits | Fixed at zero | 17 Dec, 21 h | 5.4 mas |
 | Same image model | Fitted, about 0.90 mas | 17 Dec, 13 h | 6.3 mas |
 
-One milliarcsecond (mas) is 0.001 arcseconds. The times and separations describe the modelled **foreground star to component A** distance on the sky. The approximately 154 mas separation **between background components A and B** is a different measurement.
+One milliarcsecond (mas) is 0.001 arcseconds. The times and separations describe the modelled distance on the sky between **L 106-69 and star A**. The approximately 154 mas separation **between background stars A and B** is a different measurement.
 
 The retained centroid data span roughly 2015–2020. Extrapolating several years magnifies small errors in proper motion. Omitting one 180-day group at a time gives minima from roughly 0.3 to 6.6 mas across the two centroid models. This sensitivity check is not a confidence interval. Unmodelled orbital motion, calibration or blending can shift the result. The ASAS-SN brightness data were not used to fit either trajectory.
 
@@ -33,7 +35,7 @@ All inputs are local. The script can use the extracted data directory or the ZIP
 
 ## Which transits were used?
 
-Gaia DR4 DataLink supplied the EPOCH_ASTROMETRY and EPOCH_PHOTOMETRY tables for 5845300239062160512 (A) and 5845300239062160384 (B). Only A has an entry in the main catalogue (`gaiadr4.gaia_source`). The reference positions in the two epoch tables nearly coincide. The evidence for two components comes from the along-scan measurements. See the [Gaia epoch astrometry documentation](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) for the flag definitions.
+Gaia DR4 DataLink supplied the EPOCH_ASTROMETRY and EPOCH_PHOTOMETRY tables for 5845300239062160512 (A) and 5845300239062160384 (B). Only the source ID associated with A appears in the main catalogue (`gaiadr4.gaia_source`), where the background object is fitted as a single star. The reference positions in the two epoch tables nearly coincide. The evidence that A and B are two stars comes from the along-scan measurements. See the [Gaia epoch astrometry documentation](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) for the flag definitions.
 
 - **29 shared multi-peak transits.** The original note used all 29 for the comparison. Transit `97711862629574025` has the blended flag for both entries. Its two positions differ by only 0.061 mas along the scan.
 - **28 retained pairs.** Excluding this transit leaves 28 pairs for estimating the A–B separation at J2017.5. The position angle from B to A is about 47° east of north. A appears brighter in Gaia G. The G samples are small and unpaired, with 22 flux measurements for A and six for B.
@@ -53,7 +55,7 @@ One model fixes source parallax at zero as a distant-source approximation. Anoth
 
 ## If the background object is a single star
 
-The DR4 main catalogue gives one astrometric solution for the background object: position 203.4715708, -67.9000413 at J2017.5, proper motion (-4.56, -6.15) mas/yr. If the object is one star, the closest approach falls at a different time and lensing does not explain the extra light in December. That calculation is being rechecked and will be added later. The fit is poor, with RUWE 4.9 and an excess noise of 1.6 mas. The trajectories above therefore depend on the two-component interpretation.
+The DR4 main catalogue gives one astrometric solution for the background object: position 203.4715708, -67.9000413 at J2017.5, proper motion (-4.56, -6.15) mas/yr. Taken at face value, this single-star catalogue solution places closest approach at a different time and predicts too little magnification to explain the extra light in December. That calculation is being rechecked and will be added later. The fit is poor, with RUWE 4.9 and an excess noise of 1.6 mas. The trajectories above therefore depend on A and B being two separate stars.
 
 ## Scope of the image comparison
 
