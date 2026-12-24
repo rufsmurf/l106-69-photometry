@@ -1,6 +1,6 @@
 # L 106-69 · How close was the apparent passage?
 
-Rufus Krauss · 20 December 2026 · Retrospective geometry check
+Rufus Krauss · 24 December 2026 · Retrospective geometry check · Version 2.0
 
 **The centroid fits put closest approach on 18 December 2026.** A separate model of the Gaia images gives 17 December. Both use archival observations. Independent photometry would help test whether the excess light persisted. The calculations do not establish microlensing.
 
@@ -33,7 +33,7 @@ All inputs are local. The script can use the extracted data directory or the ZIP
 
 ## Which transits were used?
 
-Gaia DR4 DataLink supplied the EPOCH_ASTROMETRY and EPOCH_PHOTOMETRY tables for 5845300239062160512 (A) and 5845300239062160384 (B). The two catalogue positions nearly coincide. The evidence for two components comes from the along-scan measurements. See the [Gaia epoch astrometry documentation](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) for the flag definitions.
+Gaia DR4 DataLink supplied the EPOCH_ASTROMETRY and EPOCH_PHOTOMETRY tables for 5845300239062160512 (A) and 5845300239062160384 (B). Only A has an entry in the main catalogue (`gaiadr4.gaia_source`). The reference positions in the two epoch tables nearly coincide. The evidence for two components comes from the along-scan measurements. See the [Gaia epoch astrometry documentation](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) for the flag definitions.
 
 - **29 shared multi-peak transits.** The original note used all 29 for the comparison. Transit `97711862629574025` has the blended flag for both entries. Its two positions differ by only 0.061 mas along the scan.
 - **28 retained pairs.** Excluding this transit leaves 28 pairs for estimating the A–B separation at J2017.5. The position angle from B to A is about 47° east of north. A appears brighter in Gaia G. The G samples are small and unpaired, with 22 flux measurements for A and six for B.
@@ -50,6 +50,10 @@ Here E and N are position offsets in mas, mu denotes the corresponding proper mo
 The lens parameters in `lens.csv` are from `gaiadr4.gaia_source` for L 106-69 (5845300239052540416). Coordinates are in degrees at J2017.5, proper motions in mas per year, parallax in mas and radial velocity in km/s. The eastward proper motion includes cos(dec).
 
 One model fixes source parallax at zero as a distant-source approximation. Another fits it freely. Both retain lens parallax and radial velocity and use the barycentric position of Earth. A bounded minimisation of the two propagated directions’ angular separation estimates geocentric closest approach, over days 300–425 after 1 January 2026 at 00 UTC.
+
+## If the background object is a single star
+
+The DR4 main catalogue gives one astrometric solution for the background object: position 203.4715708, -67.9000413 at J2017.5, proper motion (-4.56, -6.15) mas/yr. If the object is one star, the closest approach falls at a different time and lensing does not explain the extra light in December. That calculation is being rechecked and will be added later. The fit is poor, with RUWE 4.9 and an excess noise of 1.6 mas. The trajectories above therefore depend on the two-component interpretation.
 
 ## Scope of the image comparison
 

@@ -1,45 +1,234 @@
-# L 106-69 (LHS 2757) | Request for independent southern photometry
+# L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**20 December 2026 · Rufus Krauss · Preliminary observing note, v1.1**
+**Rufus Krauss | 24 December 2026 | Version 2.0 | Preliminary observing note**
 
-**Update · 20 December.** [Check the Gaia calculation](GAIA.md) or [download the code and input tables](https://github.com/rufsmurf/l106-69-photometry/raw/refs/heads/main/L106-69-Gaia-review.zip). The reanalysis excludes one flagged transit from the centroid fits. The observing request and the ASAS-SN measurements are unchanged. [Original note](https://github.com/rufsmurf/l106-69-photometry/blob/9b4c993f76cd63424b2e1766d630ca0d2f2d0b81/README.md)
+ASAS-SN recorded **29.8 ± 6.8% extra light in g on 18 December and 13.6 ± 3.7% on 21 December**. On 17 December the ATLAS orange differential flux rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%. Four fits to Gaia DR4 epoch data, assuming a two-component background object, place closest approach to component A on 17–18 December.
 
-Can anyone check images from **16–20 December 2026** or obtain short pre-dawn sequences on successive mornings through 26 December? A single visit shows an excess in the combined light. Microlensing is one possible explanation. A flare or a local photometric artefact remains plausible.
+I suspect that L 106-69 magnified a background star. The timing and the measured increases are consistent with some of the lens models. A flare, other variability of the red dwarf or photometric errors remain possible.
 
-| Field | Observing information |
-|---|---|
-| Pointing | ICRS at epoch 2026.97, 13:33:53.18 −67:54:00.2 |
-| Foreground star | [L 106-69](https://simbad.u-strasbg.fr/simbad/sim-id?Ident=L+106-69), Gaia DR4 5845300239052540416 |
-| Approximate combined brightness | G ≈ 13.0, ASAS-SN g ≈ 14.9. Use local comparisons for calibration. |
-| Priority | 20–22 December, then a reference in early January with the same setup |
+I would particularly like to hear from anyone with images of this field taken between **10 and 31 December 2026**. Late January or February observations with the same equipment would provide a useful reference.
 
-Measure the unresolved light, preferably in g or B. V or r is also useful. Repeating one filter on several nights is more valuable than many filters on one night. Aim for 1% relative precision per night if feasible. Check comparison-star stability, colour-dependent extinction and sky background. Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, and uncertainties. A constant light curve would also be informative.
+## Measurements
 
-## Measurement
+The ASAS-SN values are increases in the combined, unresolved light over its reference level. The primary ATLAS value is a difference in percentage points between normalised fluxes. It corresponds to a relative increase of 6.0%. The two columns give analyses of the same observations. Exposure counts refer to the primary analysis. The ChatGPT values are given as results only. The files here reproduce the primary analysis.
 
-[ASAS-SN Sky Patrol V3, source 126010643](https://asassn-v3.ifa.hawaii.edu/v3/stars/126010643/lc?format=csv&cols=full&band=all) recorded three sets of simultaneous g exposures on 18 December, 02:18:54–02:21:35 UTC. The weighted mean of eight of nine exposures gives **29.1% excess flux** over fitted camera baselines. The estimated random uncertainty is about 5 percentage points. The exposures share observing conditions in twilight. Their errors may be correlated. The live data are preliminary.
+| Date and time (UTC) | Survey | Filter | Exposures | Claude | ChatGPT |
+|---|---|---|---:|---:|---:|
+| 17 Dec 2026 01:52 | ATLAS South Africa | o | 4 | +6.1 ± 1.9 pp | +8.4 ± 2.8% |
+| 18 Dec 2026 02:20 | ASAS-SN | g | 8 | +29.8 ± 6.8% | +21.2 ± 10.9% |
+| 21 Dec 2026 02:08 | ASAS-SN | g | 9 | +13.6 ± 3.7% | +10.2 ± 3.6% |
 
-| Selection | Excess |
-|---|---:|
-| Eight exposures passing the adopted mask | 29.1% |
-| All nine | 30.8% |
-| Five with zero quality flags | 25.1% |
-| Each camera omitted in turn from the primary selection | 25.1–32.2% |
+Both surveys observed from Sutherland, South Africa, on different nights. ASAS-SN used cameras bm, bn and bp. The target was 40 degrees above the horizon on both ASAS-SN nights. The Sun was 12 and 14 degrees below the horizon respectively. During the ATLAS observations the target was at 37 degrees and the Sun at -17 degrees.
 
-The full export gives UTC in the jd column. The bjd column uses TDB. All nine exposures on 15 December fail the primary quality cut, so that visit is not used as a baseline.
+The December ASAS-SN rows are preliminary and may change.
 
-## Why check this field?
+## Where to look
 
-[Klüter et al. (2018)](https://dc.g-vo.org/amlensing/q2/q/form) listed this pairing as event 5845300239052540416-16 with a very uncertain separation. [McGill et al. (2020)](https://academic.oup.com/mnrasl/article/498/1/L6/5865146) tabulated the same prediction. The Gaia DR2 background ID was 5845300239052538368.
+L 106-69 is a red dwarf at about 26 pc (86 light-years). Its proper motion is approximately 0.79 arcsec/year. Its Gaia magnitudes are G = 13.07 and RP = 11.84. The unresolved object is approximately g = 14.9 in ASAS-SN.
 
-The two Gaia DR4 entries 5845300239062160512 and 5845300239062160384 share 29 [multi-peak transits](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html). One was flagged as blended for both entries. The remaining 28 pairs suggest two background components separated by about 154 mas at J2017.5, at position angle 47° from the apparently fainter to the brighter. Gaia did not use these along-scan measurements in the standard astrometric solution.
+### Position of L 106-69 (ICRS)
 
-The [retrospective extrapolation](GAIA.md) places L 106-69 closest to the apparently brighter component around 17–18 December 2026. The estimated minimum separation of a few mas is model-dependent. These data do not establish that microlensing occurred.
+| Epoch | RA | Dec |
+|---|---|---|
+| 2000.0 | 13:33:56.62 | -67:53:51.6 |
+| 2017.0 | 13:33:54.45 | -67:53:57.0 |
+| 2026.97 | 13:33:53.17 | -67:54:00.2 |
 
-For an assumed foreground mass of 0.25 solar masses, parallax near 38 mas and a distant source, the Einstein radius is about 8.8 mas. A relative motion near 2.18 mas/day gives an Einstein crossing time of about four days. If lensing caused the excess, there may still be several per cent excess in g on 21 December. This is a conditional prediction, not a second detection.
+The epoch matters when identifying the star on archival images. At J2017.0 the foreground star was about 7.8 arcsec from the fixed ASAS-SN measurement position.
+
+### Gaia identifiers
+
+| Object | Release | Source ID |
+|---|---|---|
+| L 106-69, foreground star | DR2, DR3, DR4 | 5845300239052540416 |
+| Background object | DR2, DR3 | 5845300239052538368 |
+| Background component A, modelled source | DR4 main catalogue and epoch data | 5845300239062160512 |
+| Background component B | DR4 epoch data only | 5845300239062160384 |
+
+The foreground star is 2MASS 13335661-6753515. The background object is 2MASS 13335320-6753599 and has Gaia DR3 G = 15.76.
+
+## Earlier predictions
+
+[Klüter et al. (2018)](https://dc.g-vo.org/amlensing/q2/q/form), A&A 620, A175, listed the pair as event 5845300239052540416-16. Their prediction from Gaia DR2 was 2026.91 ± 0.15, with a minimum separation of 15 ± 117 mas.
+
+[McGill et al. (2020)](https://academic.oup.com/mnrasl/article/498/1/L6/5865146), MNRAS 498, L6, included the pair from Klüter et al. It failed their own reliability criterion. The background object was brighter than G = 18 but had neither parallax nor proper motion in DR2 (Psi = 1.97).
+
+The prediction predates this work. The question here is whether the photometry during the passage shows the expected magnification.
 
 ## Checking the photometry
 
-Save visit.csv and check_visit.py together and run `python3 check_visit.py`. The script reproduces the visit averages from the supplied reference levels. It does not refit the Gaia trajectory or the historical baselines. Reference fluxes come from separate linear fits by camera to g measurements from January 2024 through November 2026, using inverse-variance weights and iterative four-sigma clipping with a robust scale. The primary sample requires (quality & 0x617) = 0 and positive finite errors. Ratios are weighted by inverse variance. Scaling the 4.25 percentage point formal error by 1.073 from historical nightly scatter gives 4.56 points. Shared systematics remain unquantified.
+### ASAS-SN
 
-**Data and analysis.** ESA Gaia mission and Gaia Data Processing and Analysis Consortium (DPAC). ASAS-SN Sky Patrol V3, Shappee et al. (in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48). Release 85548276addd484b, serve ID 59a069d24cd114b7, live update 43debb12c96a4b77, accessed 20 December 2026. The live rows may change. AI assistants performed the data analysis, wrote the code and drafted this note for the project led by Rufus Krauss. Independent observations are sought.
+[Download the full ASAS-SN Sky Patrol V3 export for source 126010643](https://asassn-v3.ifa.hawaii.edu/v3/stars/126010643/lc?format=csv&cols=full&band=all).
+
+The `jd` column gives UTC. The `bjd` column uses TDB.
+
+The measurement aperture is centred on the background object. Over the years L 106-69 has moved into it. A single reference flux for the entire archive would therefore be inappropriate.
+
+The primary analysis uses medians by camera in intervals of 365.25 days starting at JD 2458000, with more than 20 reference exposures each. For measurements from 1 January 2025 onward, a single reference interval ending before 1 December 2026 is used. The preceding annual reference sample extends into September 2025 and therefore overlaps this interval. Nights are grouped by floor(jd - 0.3). Across 1,080 earlier nights since 2018 with at least five good exposures, the nightly scatter was 3.0%. The largest earlier increase was 12.3%.
+
+As a check, straight lines were fitted separately to the camera measurements from January 2024 through November 2026. These follow the slow drift in flux.
+
+| Reference method | 18 December | 21 December |
+|---|---:|---:|
+| Median by camera and period | +29.8% | +13.6% |
+| Straight line by camera | +29.1% | +13.1% |
+
+The 18 December visit comprised three sets of simultaneous exposures from 02:18:54 to 02:21:35 UTC. The choice of exposures matters.
+
+| Selection on 18 December | Excess with straight-line reference |
+|---|---:|
+| Eight exposures passing the adopted mask | +29.1% |
+| All nine exposures | +30.8% |
+| Five exposures with no quality flags | +25.1% |
+| Each camera omitted in turn | +25.1% to +32.2% |
+
+The straight-line calculation uses inverse-variance weights and iterative four-sigma clipping with a robust scale. The primary selection for that calculation requires `(quality & 0x617) == 0` and positive finite errors. All nine exposures on 15 December fail that cut.
+
+The formal uncertainty of the eight-exposure straight-line result is 4.25 percentage points. Scaling it by 1.073 from historical nightly scatter gives 4.56 points. The exposures disagree more than their quoted errors suggest and share observing conditions. The uncertainty on the primary result in the first table is larger.
+
+### ASAS-SN comparison stars
+
+The same selection and reference method was applied to the comparison stars. On 18 December all ten had six accepted exposures from bn and bp and none from bm. The target also had two from bm. With bn and bp alone the target excess is 33.7%.
+
+| Night | Stars | Median change | Largest increase |
+|---|---:|---:|---:|
+| 18 December | 10 | -1.2% | +5.4% |
+| 21 December | 16 | +0.4% | +10.4% |
+
+The star with the largest increase on 21 December had an uncertainty of 13 percentage points. The next largest increase was 4.5%.
+
+### ATLAS
+
+ATLAS provides weaker support. The target is close to saturation at magnitude 12.8 in orange. Its measurement position is also fixed on the background object.
+
+Four exposures were available on 17 December. The target is divided by the median of four field stars, each first divided by its own median before 11 December. On 17 December this gives +8.8%, against a median of +2.7% on the five nights in the preceding 60 days. The difference is 6.1 percentage points. The uncertainty of 1.9 points is the scatter of those five nights. Among 44 earlier nights treated in the same way, the largest difference was 4.1 points. `atlas_nightly.py` repeats the calculation for both accepted reductions.
+
+ATLAS processed the same observations three times. One result was discarded because 5-9% of the measurements failed. The two accepted reductions gave increases of 6.8 and 6.1 points in the primary analysis. The target measurements on 17 December were identical in both reductions. The difference came from the comparison stars.
+
+- Two comparison stars, 5845300445210992384 and 5845299517498001152, differed by at most 0.31 percentage points from their recent levels in both reductions. Each comparison star is measured against the other four objects, including the target.
+- In the first accepted reduction all four remained within 0.7 points.
+- In the latest reduction the other two differed by +7.9 and -5.2 points. Both also had outliers beyond -20 points on earlier nights.
+
+ChatGPT used the first accepted reduction for its separate calculation. These reductions are repeated measurements of the same images.
+
+## Comparison with the lens models
+
+The Gaia DR4 main catalogue has one entry for the background object, 5845300239062160512. Epoch data are also published under 5845300239062160384, which has no entry in the main catalogue. The evidence for two components comes from the individual along-scan measurements. After excluding one transit flagged as blended, 28 paired transits suggest a separation of about 154 mas at epoch 2017.5.
+
+Component A appears to supply about 55% of the background pair's light. The ground-based observations do not resolve the pair. Component B lies about 17 Einstein radii away from A and contributes very little magnification in these models.
+
+The assumed lens mass is 0.25 ± 0.03 solar masses. The corresponding Einstein radius is about 8.8 mas and the Einstein crossing time about four days.
+
+The estimated fractions of the total unresolved light supplied by component A are 14 ± 2% in g and 4.4 ± 0.6% in ATLAS orange. These are assumptions informed by Gaia photometry, with the two background components A and B assumed to have the same colour. They are not independent measurements of A in these filters. The orange fraction was estimated after seeing the ATLAS result.
+
+The four trajectories use two ways of measuring component A in Gaia DR4, each with its parallax either fixed at zero or fitted freely. The photometric measurements during the passage were not used to fit the trajectories.
+
+| Model | Gaia measurement | Source parallax | Closest approach, December 2026 (UTC) | Minimum separation |
+|---|---|---|---|---:|
+| 1 | Along-scan centroids | Fixed at zero | 18 Dec 16:19 | 1.6 (0.6-3.3) mas |
+| 2 | Along-scan centroids | Fitted | 18 Dec 12:28 | 2.8 (1.6-4.1) mas |
+| 3 | Image model | Fixed at zero | 17 Dec 21:18 | 5.4 (4.1-6.8) mas |
+| 4 | Image model | Fitted | 17 Dec 13:14 | 6.3 (5.0-7.6) mas |
+
+Times and minimum separations are best-fit values, with the 16th-84th percentiles of 4,000 draws in brackets. The percentiles exclude orbital motion of the pair and calibration errors. The differences between the models are much larger than the rounding of the times to the minute.
+
+### Predicted excess in the combined light
+
+Model entries give relative increases in percent, with the median and the 16th-84th percentiles from 4,000 draws evaluated at the observation times. The primary ATLAS measurement is in percentage points and corresponds to a relative increase of 6.0%. Other measurements are reported in percent.
+
+| Model or measurement | 17 Dec, ATLAS o | 18 Dec, ASAS-SN g | 21 Dec, ASAS-SN g |
+|---|---:|---:|---:|
+| 1 | 5.9 (4.2-7.9) | 42.8 (22.8-75.9) | 10.9 (8.2-13.7) |
+| 2 | 5.3 (3.8-7.3) | 28.8 (17.2-51.8) | 8.8 (6.8-11.3) |
+| 3 | 3.1 (2.0-5.1) | 10.8 (7.1-16.5) | 4.5 (3.1-6.8) |
+| 4 | 2.5 (1.7-3.8) | 8.0 (5.4-11.9) | 3.4 (2.3-5.1) |
+| Measured, Claude | 6.1 ± 1.9 pp | 29.8 ± 6.8 | 13.6 ± 3.7 |
+| Measured, ChatGPT | 8.4 ± 2.8 | 21.2 ± 10.9 | 10.2 ± 3.6 |
+
+Models 1 and 2 agree best with the observations. Model 4 agrees least well. The comparison was made retrospectively.
+
+[GAIA.md](GAIA.md) describes the astrometric calculation and sensitivity checks in more detail.
+
+## What remains uncertain
+
+- The models depend on the background object being a close pair. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). If the object is nevertheless one star, the closest approach falls at a different time and lensing does not explain the extra light in December. That calculation is being rechecked and will be added later.
+- The December ASAS-SN measurements are provisional. The result on 18 December is sensitive to exposure selection.
+- There is no good ASAS-SN night between 30 August and 18 December 2026. The onset of the brightening is therefore poorly constrained.
+- Both surveys observed from the same site. The three measurements are on different nights and in two different filters.
+- The ATLAS comparison stars and the proximity to saturation limit the weight of the orange measurement.
+- The centroid measurements span roughly 2015-2020. Extrapolation to December 2026 magnifies small errors in proper motion. Omitting one 180-day group at a time gives minimum separations of about 0.3-6.6 mas across the two centroid models. This is a sensitivity check, not a confidence interval.
+- The image model has substantial residuals and shares observations with the centroid analysis. The four trajectories are not independent predictions.
+- The estimated light fractions depend on the interpretation of the background pair. The available Gaia G measurements of A and B are few and unpaired.
+- A flare, other variability of L 106-69 or photometric errors could account for some or all of the excess.
+- The two analyses were carried out by AI assistants using the same public observations. They have not been independently reviewed by astronomers.
+
+## Observations that would help
+
+Please check any images covering **10-31 December 2026**. A time series from another telescope would help establish the shape and duration of the brightening. A constant light curve would also be useful.
+
+Please also obtain a reference sequence in **late January or February 2027 with the same telescope, camera and filter**, checking that the brightness has stabilised.
+
+Measure the unresolved light, preferably in g or B. V or r would also help. Repeating one filter on several nights is preferable to using many filters on one night. Relative precision near 1% per night would be useful if feasible.
+
+Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, uncertainties and information on comparison stars. Check saturation, colour-dependent extinction and sky background.
+
+## Files and reproduction
+
+| File | Contents |
+|---|---|
+| `measurements.csv` | The three observing times, exposure counts and results of both analyses |
+| `asassn_nightly.csv` | Nightly ASAS-SN measurements and historical comparison |
+| `asassn_nightly.py` | ASAS-SN nightly calculation. Run `python3 asassn_nightly.py asassn_export.csv` |
+| `asassn_export.csv` | The ASAS-SN export used here, downloaded on 24 December 2026 |
+| `asassn_field_stars.csv` | The comparison stars on 18 and 21 December, by Sky Patrol source number |
+| `atlas_nights.csv` | ATLAS South Africa, orange, from 60 days before 11 December 2026: target and four comparison stars, in percent relative to the median of the comparison stars (latest reduction) |
+| `atlas_nightly.py` | ATLAS calculation for both accepted reductions |
+| `atlas/latest`, `atlas/first` | The ATLAS forced photometry used: target and four field stars |
+| `lens_models.py` | Expected light changes for the four trajectories. Reads the ZIP and `measurements.csv`. Needs NumPy and Astropy |
+| `lens_models.csv` | Best-fit closest approaches and predicted excesses from 4,000 draws |
+| `visit.csv` | Individual ASAS-SN exposures on 18 December and supplied reference levels |
+| `check_visit.py` | Check of the 18 December visit using the straight-line reference method |
+| [GAIA.md](GAIA.md) | Gaia methods, data selection and sensitivity checks |
+| [reproduce.py](reproduce.py) | Gaia trajectory calculation |
+| [result.txt](result.txt) | Numerical output of the Gaia calculation |
+| [L106-69-Gaia-review.zip](https://github.com/rufsmurf/l106-69-photometry/raw/refs/heads/main/L106-69-Gaia-review.zip) | Gaia calculation and six input tables |
+
+To check the original 18 December visit calculation, place `visit.csv` and `check_visit.py` together and run:
+
+```sh
+python3 check_visit.py
+```
+
+This reproduces the visit averages using the supplied straight-line reference levels. It does not refit the historical baselines or calculate the Gaia trajectories.
+
+For the Gaia calculation, extract the ZIP, open the `gaia-check` directory and run:
+
+```sh
+python3 reproduce.py
+```
+
+The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
+
+## Changes since version 1.1
+
+- Added the ASAS-SN observation of 21 December and the ATLAS observation of 17 December.
+- Added the historical nightly comparison and the comparison-star checks.
+- Adopted camera and period medians for the main ASAS-SN results. The 18 December estimate changes from 29.1% to 29.8%. The original straight-line calculation remains available.
+- Added a second analysis of the three nights and a comparison of the accepted ATLAS reductions.
+- Added predicted light changes for four Gaia trajectories, including the estimated contribution of the magnified source to the unresolved light.
+- Corrected the description of the background object: only one of the two DR4 source IDs is in the main catalogue.
+- Added that the pair does not meet the reliability criterion of McGill et al.
+- Added that lensing would not explain the December measurements if the background object is a single star. That calculation is being rechecked.
+- Clarified the observing conditions and the limitations of the evidence.
+- Extended the request for archival images to 10-31 December and requested matching reference observations from late January 2027.
+
+## Sources and credits
+
+- Klüter et al. (2018), A&A 620, A175. [Predicted astrometric microlensing events from Gaia DR2](https://dc.g-vo.org/amlensing/q2/q/form).
+- McGill et al. (2020), MNRAS 498, L6. [Published paper](https://academic.oup.com/mnrasl/article/498/1/L6/5865146).
+- ESA Gaia mission and Gaia Data Processing and Analysis Consortium (DPAC).
+- ASAS-SN Sky Patrol V3, Shappee et al. (in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48). The original 20 December export used release `85548276addd484b`, serve ID `59a069d24cd114b7`, live update `43debb12c96a4b77`. The export used for the present nightly table includes 27 preliminary rows under live update `2f7333be048ab082`. Live rows may change.
+- ATLAS forced photometry, Tonry et al. (2018) and Smith et al. (2020).
+
+AI assistants Claude and ChatGPT performed the data analysis, wrote the code and drafted the documentation for this project led by Rufus Krauss. Independent observations and checks are welcome.

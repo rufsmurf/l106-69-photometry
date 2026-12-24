@@ -1,0 +1,21 @@
+model,quantity,percentile_16,median,percentile_84
+1,closest approach 2026-12-18 16:19 UTC at 1.64 mas (best fit),,,
+1,2026-12-17 01:52 o extra light in percent,4.2,5.9,7.9
+1,2026-12-18 02:20 g extra light in percent,22.8,42.8,75.9
+1,2026-12-21 02:08 g extra light in percent,8.2,10.9,13.7
+1,minimum separation in mas,0.6,1.7,3.3
+2,closest approach 2026-12-18 12:28 UTC at 2.83 mas (best fit),,,
+2,2026-12-17 01:52 o extra light in percent,3.8,5.3,7.3
+2,2026-12-18 02:20 g extra light in percent,17.2,28.8,51.8
+2,2026-12-21 02:08 g extra light in percent,6.8,8.8,11.3
+2,minimum separation in mas,1.6,2.8,4.1
+3,closest approach 2026-12-17 21:18 UTC at 5.43 mas (best fit),,,
+3,2026-12-17 01:52 o extra light in percent,2.0,3.1,5.1
+3,2026-12-18 02:20 g extra light in percent,7.1,10.8,16.5
+3,2026-12-21 02:08 g extra light in percent,3.1,4.5,6.8
+3,minimum separation in mas,4.1,5.4,6.8
+4,closest approach 2026-12-17 13:14 UTC at 6.31 mas (best fit),,,
+4,2026-12-17 01:52 o extra light in percent,1.7,2.5,3.8
+4,2026-12-18 02:20 g extra light in percent,5.4,8.0,11.9
+4,2026-12-21 02:08 g extra light in percent,2.3,3.4,5.1
+4,minimum separation in mas,5.0,6.3,7.6
