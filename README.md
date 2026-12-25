@@ -1,6 +1,6 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 25 December 2026 | Version 2.2 | Preliminary observing note**
+**Rufus Krauss | 25 December 2026 | Version 2.3 | Preliminary observing note**
 
 ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. On 17 December the ATLAS orange flux relative to field stars rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
 
@@ -11,6 +11,16 @@ I suspect that L 106-69 passed almost directly in front of star A and magnified 
 The timing and the measured increases are consistent with some of the lens models. A flare, other variability of the red dwarf or photometric errors remain possible.
 
 I would particularly like to hear from anyone with images of this field taken between **10 and 31 December 2026**. Late January or February observations with the same equipment would provide a useful reference.
+
+## How this star was found
+
+On 19 December 2026 AI assistants searched public Gaia data for nearby stars that would pass in front of a distant star and magnify its light.
+
+From the Gaia Catalogue of Nearby Stars they selected 10,930 stars with parallax above 10 mas, proper motion above 300 mas/yr, G between 9 and 19 and RUWE below 1.4. Their paths were compared with Gaia DR4 stars for 2027-2037. This gave 430 pairs passing within 1 arcsec, six of them within 10 mas. L 106-69 was one of the six, with a predicted passage on 14 January 2027.
+
+The background object had a poor Gaia fit, so its individual measurements were examined. Those with multiple light peaks pointed to 16-18 December 2026 instead. Only then were public ASAS-SN data checked, and they showed extra light on 18 December.
+
+The passage itself was not a new prediction. The same day, a literature check showed that Klüter et al. had listed it in 2018 (see Earlier predictions). A first note was posted here on 20 December. The ATLAS data and the ASAS-SN data of 21 December were added on 24 December.
 
 ## Measurements
 
@@ -229,6 +239,8 @@ The calculation requires NumPy, SciPy and Astropy. Compare the output with `resu
 
 ## Changes
 
+Version 2.3 adds how this star was found. No measurements changed.
+
 Changes in version 2.2. The measurements and their uncertainties are unchanged.
 
 - Completed the calculation for a single background star, which was marked as being rechecked.
@@ -256,6 +268,7 @@ Changes from version 1.1 to 2.0:
 
 - Klüter et al. (2018), A&A 620, A175. [Predicted astrometric microlensing events from Gaia DR2](https://dc.g-vo.org/amlensing/q2/q/form).
 - McGill et al. (2020), MNRAS 498, L6. [Published paper](https://academic.oup.com/mnrasl/article/498/1/L6/5865146).
+- Gaia Collaboration, Smart et al. (2021), A&A 649, A6. [The Gaia Catalogue of Nearby Stars](https://doi.org/10.1051/0004-6361/202039498).
 - ESA Gaia mission and Gaia Data Processing and Analysis Consortium (DPAC).
 - ASAS-SN Sky Patrol V3, Shappee et al. (in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48). The original 20 December export used release `85548276addd484b`, serve ID `59a069d24cd114b7`, live update `43debb12c96a4b77`. The export used for the present nightly table includes 27 preliminary rows under live update `2f7333be048ab082`. Live rows may change.
 - ATLAS forced photometry: [Tonry et al. 2018](https://doi.org/10.1088/1538-3873/aabadf), [Smith et al. 2020](https://doi.org/10.1088/1538-3873/ab936e), [Heinze et al. 2018](https://doi.org/10.3847/1538-3881/aae47f) and Shingles et al. 2021, TNS AstroNote 2021-7.
