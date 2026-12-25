@@ -1,8 +1,8 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 24 December 2026 | Version 2.0.1 | Preliminary observing note**
+**Rufus Krauss | 25 December 2026 | Version 2.1 | Preliminary observing note**
 
-ASAS-SN recorded **29.8 ± 6.8% extra light in g on 18 December and 13.6 ± 3.7% on 21 December**. On 17 December the ATLAS orange differential flux rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
+ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. On 17 December the ATLAS orange differential flux rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
 
 **The December microlensing hypothesis involves three stars.** L 106-69 is the nearby red dwarf that would act as the lens. Far behind it there are probably two stars close together on the sky, called A and B below. The pair is supported by individual Gaia measurements but is not proven.
 
@@ -19,8 +19,8 @@ The ASAS-SN values are increases in the combined, unresolved light over its refe
 | Date and time (UTC) | Survey | Filter | Exposures | Claude | ChatGPT |
 |---|---|---|---:|---:|---:|
 | 17 Dec 2026 01:52 | ATLAS South Africa | o | 4 | +6.1 ± 1.9 pp | +8.4 ± 2.8% |
-| 18 Dec 2026 02:20 | ASAS-SN | g | 8 | +29.8 ± 6.8% | +21.2 ± 10.9% |
-| 21 Dec 2026 02:08 | ASAS-SN | g | 9 | +13.6 ± 3.7% | +10.2 ± 3.6% |
+| 18 Dec 2026 02:20 | ASAS-SN | g | 8 | +29.8 ± 7.7% | +21.2 ± 10.9% |
+| 21 Dec 2026 02:08 | ASAS-SN | g | 9 | +13.6 ± 5.1% | +10.2 ± 3.6% |
 
 Both surveys observed from Sutherland, South Africa, on different nights. ASAS-SN used cameras bm, bn and bp. The target was 40 degrees above the horizon on both ASAS-SN nights. The Sun was 12 and 14 degrees below the horizon respectively. During the ATLAS observations the target was at 37 degrees and the Sun at -17 degrees.
 
@@ -70,6 +70,8 @@ The `jd` column gives UTC. The `bjd` column uses TDB.
 The measurement aperture is centred on the background object. Over the years L 106-69 has moved into it. A single reference flux for the entire archive would therefore be inappropriate.
 
 The primary analysis uses medians by camera in intervals of 365.25 days starting at JD 2458000, with more than 20 reference exposures each. For measurements from 1 January 2025 onward, a single reference interval ending before 1 December 2026 is used. The preceding annual reference sample extends into September 2025 and therefore overlaps this interval. Nights are grouped by floor(jd - 0.3). Across 1,080 earlier nights since 2018 with at least five good exposures, the nightly scatter was 3.0%. The largest earlier increase was 12.3%.
+
+Both December nights were observed in twilight. Nineteen earlier nights from Sutherland with the Sun between -16 and -10 degrees give a mean change of 0.0 ± 1.1%, a scatter of 4.6% and a largest increase of 9.7%. There is no sign of a fixed offset, so none is subtracted. The larger scatter of 4.6% is used in the uncertainties of 18 and 21 December. With this uncertainty the 21 December result on its own is weak evidence. `asassn_twilight.py` repeats the calculation.
 
 As a check, straight lines were fitted separately to the camera measurements from January 2024 through November 2026. These follow the slow drift in flux.
 
@@ -147,7 +149,7 @@ Model entries give relative increases in percent, with the median and the 16th-8
 | 2 | 5.3 (3.8-7.3) | 28.8 (17.2-51.8) | 8.8 (6.8-11.3) |
 | 3 | 3.1 (2.0-5.1) | 10.8 (7.1-16.5) | 4.5 (3.1-6.8) |
 | 4 | 2.5 (1.7-3.8) | 8.0 (5.4-11.9) | 3.4 (2.3-5.1) |
-| Measured, Claude | 6.1 ± 1.9 pp | 29.8 ± 6.8 | 13.6 ± 3.7 |
+| Measured, Claude | 6.1 ± 1.9 pp | 29.8 ± 7.7 | 13.6 ± 5.1 |
 | Measured, ChatGPT | 8.4 ± 2.8 | 21.2 ± 10.9 | 10.2 ± 3.6 |
 
 Models 1 and 2 agree best with the observations. Model 4 agrees least well. The comparison was made retrospectively.
@@ -158,6 +160,7 @@ Models 1 and 2 agree best with the observations. Model 4 agrees least well. The 
 
 - It is not proven that the background object is two stars. All four models depend on this. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). Taken at face value, the single-star catalogue solution places closest approach at a different time and predicts too little magnification to explain the extra light in December. That calculation is being rechecked and will be added later.
 - The December ASAS-SN measurements are provisional. The result on 18 December is sensitive to exposure selection.
+- Both ASAS-SN nights were observed in twilight. The earlier twilight nights show more scatter than dark nights. A colour-dependent twilight effect specific to these two nights cannot be excluded.
 - There is no good ASAS-SN night between 30 August and 18 December 2026. The onset of the brightening is therefore poorly constrained.
 - Both surveys observed from the same site. The three measurements are on different nights and in two different filters.
 - The ATLAS comparison stars and the proximity to saturation limit the weight of the orange measurement.
@@ -182,8 +185,9 @@ Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, 
 | File | Contents |
 |---|---|
 | `measurements.csv` | The three observing times, exposure counts and results of both analyses |
-| `asassn_nightly.csv` | Nightly ASAS-SN measurements and historical comparison |
+| `asassn_nightly.csv` | Nightly ASAS-SN measurements and historical comparison, with the scatter of all nights in the errors |
 | `asassn_nightly.py` | ASAS-SN nightly calculation. Run `python3 asassn_nightly.py asassn_export.csv` |
+| `asassn_twilight.py`, `asassn_twilight.txt` | Scatter on earlier twilight nights, used for the uncertainties of 18 and 21 December |
 | `asassn_export.csv` | The ASAS-SN export used here, downloaded on 24 December 2026 |
 | `asassn_field_stars.csv` | The comparison stars on 18 and 21 December, by Sky Patrol source number |
 | `atlas_nights.csv` | ATLAS South Africa, orange, from 60 days before 11 December 2026: target and four comparison stars, in percent relative to the median of the comparison stars (latest reduction) |
@@ -215,6 +219,8 @@ python3 reproduce.py
 The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
 
 ## Changes
+
+Version 2.1 enlarges the uncertainties of the two ASAS-SN results from 6.8 to 7.7 and from 3.7 to 5.1 percentage points, because both nights were observed in twilight. The measured increases are unchanged.
 
 Version 2.0.1 only clarifies the wording. There are probably two background stars, A and B, and L 106-69 would have passed almost directly in front of A. No numbers changed.
 

@@ -1,4 +1,4 @@
 date_utc,jd_utc,survey,band,exposures,excess_percent,error_percent,excess_percent_chatgpt,error_percent_chatgpt
 2026-12-17 01:52,2461391.57803,ATLAS South Africa,o,4,6.1,1.9,8.4,2.8
-2026-12-18 02:20,2461392.59739,ASAS-SN,g,8,29.8,6.8,21.2,10.9
-2026-12-21 02:08,2461395.58890,ASAS-SN,g,9,13.6,3.7,10.2,3.6
+2026-12-18 02:20,2461392.59739,ASAS-SN,g,8,29.8,7.7,21.2,10.9
+2026-12-21 02:08,2461395.58890,ASAS-SN,g,9,13.6,5.1,10.2,3.6
