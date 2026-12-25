@@ -1,6 +1,6 @@
 # L 106-69 · How close was the apparent passage?
 
-Rufus Krauss · 24 December 2026 · Retrospective geometry check · Version 2.0.1
+Rufus Krauss · 25 December 2026 · Retrospective geometry check · Version 2.2
 
 Behind the nearby red dwarf L 106-69 there are probably two stars close together on the sky, A and B. This pair is not proven. The calculations below assume that it is real and ask how close L 106-69 came to star A. In these models, star B, about 154 mas from A, was too far from the lens on the sky to be magnified noticeably.
 
@@ -55,7 +55,7 @@ One model fixes source parallax at zero as a distant-source approximation. Anoth
 
 ## If the background object is a single star
 
-The DR4 main catalogue gives one astrometric solution for the background object: position 203.4715708, -67.9000413 at J2017.5, proper motion (-4.56, -6.15) mas/yr. Taken at face value, this single-star catalogue solution places closest approach at a different time and predicts too little magnification to explain the extra light in December. That calculation is being rechecked and will be added later. The fit is poor, with RUWE 4.9 and an excess noise of 1.6 mas. The trajectories above therefore depend on A and B being two separate stars.
+The DR4 main catalogue gives one astrometric solution for the background object: position 203.4715708, -67.9000413 at J2017.5, proper motion (-4.56, -6.15) mas/yr. With source parallax set to zero, the catalogue position and proper motion place closest approach on 14 January 2027 at 5.7 mas. A new fit to the 73 usable transits without multiple peaks gives the same day, with a 95% range of 7-18 January and 0.8-8.7 mas. The extra light on 17, 18 and 21 December would be below 0.1%, and the peak in January about 20% in the combined g light (95% range 9% to more than 100%). This assumes a lens of 0.25 solar masses and that the background object supplies 26% of the combined g light. If it is one star, lensing does not explain the December measurements. `single_star.py` in the repository gives the calculation. The catalogue fit is poor, with RUWE 4.9 and an excess noise of 1.6 mas. The trajectories above therefore depend on A and B being two separate stars.
 
 ## Scope of the image comparison
 
@@ -65,6 +65,6 @@ The [observing note and separate photometry check](https://github.com/rufsmurf/l
 
 ## Sources and credits
 
-This work uses data from [ESA’s Gaia mission](https://www.cosmos.esa.int/gaia), processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). National institutions, especially participants in the Gaia Multilateral Agreement, funded DPAC. See [Gaia Collaboration 2016](https://doi.org/10.1051/0004-6361/201629272), [Gaia Collaboration 2026](https://arxiv.org/abs/2612.06191) and [Hernández et al. 2026](https://arxiv.org/abs/2612.03167).
+This work uses data from [ESA’s Gaia mission](https://www.cosmos.esa.int/gaia), processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). The Gaia tables are distributed under [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/), credit ESA/Gaia/DPAC. National institutions, especially participants in the Gaia Multilateral Agreement, funded DPAC. See [Gaia Collaboration 2016](https://doi.org/10.1051/0004-6361/201629272), [Gaia Collaboration 2026](https://arxiv.org/abs/2612.06191) and [Hernández et al. 2026](https://arxiv.org/abs/2612.03167).
 
 AI assistants performed the data analysis, wrote the code and helped draft this material for the independent project led by Rufus Krauss.

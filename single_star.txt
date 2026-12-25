@@ -1,0 +1,17 @@
+Catalogue solution: closest 2027-01-14 03:21 UTC, 5.7 mas, combined g light +20%
+  2026-12-17 01:52 UTC   64.8 mas  g +0.02%
+  2026-12-18 02:20 UTC   62.6 mas  g +0.02%
+  2026-12-21 02:08 UTC   56.1 mas  g +0.03%
+  2027-01-06 00:00 UTC   20.2 mas  g +1.04%
+  2027-01-10 00:00 UTC   11.5 mas  g +4.92%
+  2027-01-14 03:00 UTC    5.7 mas  g +20.32%
+  2027-01-18 00:00 UTC   11.0 mas  g +5.44%
+  2027-01-25 00:00 UTC   27.3 mas  g +0.39%
+  2027-02-01 00:00 UTC   44.7 mas  g +0.07%
+New fit to 73 transits: closest 2027-01-14 14:52 UTC, 5.7 mas, g +20%
+  68% range: 2027-01-11 to 2027-01-16, 3.0 to 7.4 mas, g +13 to +54%
+  95% range: 2027-01-07 to 2027-01-18, 0.8 to 8.7 mas, g +9 to +265%
+Transits with more than one peak, by projected separation of the pair:
+  0-110 mas: 0 of 68
+  110-130 mas: 9 of 13
+  130-160 mas: 21 of 22

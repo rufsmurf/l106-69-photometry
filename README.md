@@ -1,8 +1,8 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 25 December 2026 | Version 2.1 | Preliminary observing note**
+**Rufus Krauss | 25 December 2026 | Version 2.2 | Preliminary observing note**
 
-ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. On 17 December the ATLAS orange differential flux rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
+ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. On 17 December the ATLAS orange flux relative to field stars rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
 
 **The December microlensing hypothesis involves three stars.** L 106-69 is the nearby red dwarf that would act as the lens. Far behind it there are probably two stars close together on the sky, called A and B below. The pair is supported by individual Gaia measurements but is not proven.
 
@@ -72,6 +72,8 @@ The measurement aperture is centred on the background object. Over the years L 1
 The primary analysis uses medians by camera in intervals of 365.25 days starting at JD 2458000, with more than 20 reference exposures each. For measurements from 1 January 2025 onward, a single reference interval ending before 1 December 2026 is used. The preceding annual reference sample extends into September 2025 and therefore overlaps this interval. Nights are grouped by floor(jd - 0.3). Across 1,080 earlier nights since 2018 with at least five good exposures, the nightly scatter was 3.0%. The largest earlier increase was 12.3%.
 
 Both December nights were observed in twilight. Nineteen earlier nights from Sutherland with the Sun between -16 and -10 degrees give a mean change of 0.0 ± 1.1%, a scatter of 4.6% and a largest increase of 9.7%. There is no sign of a fixed offset, so none is subtracted. The larger scatter of 4.6% is used in the uncertainties of 18 and 21 December. With this uncertainty the 21 December result on its own is weak evidence. `asassn_twilight.py` repeats the calculation.
+
+A separate ChatGPT analysis did subtract a twilight offset for each camera, estimated from seven, two and four earlier measurements. That gives +25.7 ± 7.1% on 18 December and +10.4 ± 4.1% on 21 December. It is not adopted here because the larger sample of nineteen nights shows no significant offset. A small offset is not excluded.
 
 As a check, straight lines were fitted separately to the camera measurements from January 2024 through November 2026. These follow the slow drift in flux.
 
@@ -156,9 +158,15 @@ Models 1 and 2 agree best with the observations. Model 4 agrees least well. The 
 
 [GAIA.md](GAIA.md) describes the astrometric calculation and sensitivity checks in more detail.
 
+## If the background object is one star
+
+With source parallax set to zero, the catalogue position and proper motion place closest approach on 14 January 2027 at 5.7 mas. A new fit to the 73 usable transits without multiple peaks gives the same day, with a 95% range of 7-18 January and 0.8-8.7 mas. The extra light on 17, 18 and 21 December would be below 0.1%, and the peak in January about 20% in the combined g light (95% range 9% to more than 100%). This assumes a lens of 0.25 solar masses and that the background object supplies 26% of the combined g light. If it is one star, lensing does not explain the December measurements.
+
+The epoch data favour two stars. Gaia recorded more than one peak in 30 of the 35 transits in which the fitted pair would be separated by more than 110 mas along the scan, and in none of the other 68. The pair was fitted to these same multi-peak transits, so this is a consistency check and not an independent proof. Photometry around 14 January 2027 can test the single-star case. `single_star.py` gives the calculation.
+
 ## What remains uncertain
 
-- It is not proven that the background object is two stars. All four models depend on this. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). Taken at face value, the single-star catalogue solution places closest approach at a different time and predicts too little magnification to explain the extra light in December. That calculation is being rechecked and will be added later.
+- It is not proven that the background object is two stars. All four models depend on this. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). The next section gives the prediction for that case.
 - The December ASAS-SN measurements are provisional. The result on 18 December is sensitive to exposure selection.
 - Both ASAS-SN nights were observed in twilight. The earlier twilight nights show more scatter than dark nights. A colour-dependent twilight effect specific to these two nights cannot be excluded.
 - There is no good ASAS-SN night between 30 August and 18 December 2026. The onset of the brightening is therefore poorly constrained.
@@ -197,6 +205,7 @@ Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, 
 | `lens_models.csv` | Best-fit closest approaches and predicted excesses from 4,000 draws |
 | `visit.csv` | Individual ASAS-SN exposures on 18 December and supplied reference levels |
 | `check_visit.py` | Check of the 18 December visit using the straight-line reference method |
+| `single_star.py`, `single_star.txt` | Closest approach and predicted light if the background object is one star, with the output |
 | [GAIA.md](GAIA.md) | Gaia methods, data selection and sensitivity checks |
 | [reproduce.py](reproduce.py) | Gaia trajectory calculation |
 | [result.txt](result.txt) | Numerical output of the Gaia calculation |
@@ -220,6 +229,12 @@ The calculation requires NumPy, SciPy and Astropy. Compare the output with `resu
 
 ## Changes
 
+Changes in version 2.2. The measurements and their uncertainties are unchanged.
+
+- Completed the calculation for a single background star, which was marked as being rechecked.
+- Added the results of the alternative twilight correction, which is not adopted.
+- Completed the citations, acknowledgements and data terms.
+
 Version 2.1 enlarges the uncertainties of the two ASAS-SN results from 6.8 to 7.7 and from 3.7 to 5.1 percentage points, because both nights were observed in twilight. The measured increases are unchanged.
 
 Version 2.0.1 only clarifies the wording. There are probably two background stars, A and B, and L 106-69 would have passed almost directly in front of A. No numbers changed.
@@ -233,7 +248,7 @@ Changes from version 1.1 to 2.0:
 - Added predicted light changes for four Gaia trajectories, including the estimated contribution of the magnified source to the unresolved light.
 - Corrected the description of the background object: only one of the two DR4 source IDs is in the main catalogue.
 - Added that the predicted event does not meet the reliability criterion of McGill et al.
-- Added that the single-star catalogue solution predicts too little magnification to explain the December measurements. That calculation is being rechecked.
+- Added that the single-star catalogue solution predicts too little magnification to explain the December measurements. That calculation was completed in version 2.2.
 - Clarified the observing conditions and the limitations of the evidence.
 - Extended the request for archival images to 10-31 December and requested matching reference observations from late January 2027.
 
@@ -243,6 +258,18 @@ Changes from version 1.1 to 2.0:
 - McGill et al. (2020), MNRAS 498, L6. [Published paper](https://academic.oup.com/mnrasl/article/498/1/L6/5865146).
 - ESA Gaia mission and Gaia Data Processing and Analysis Consortium (DPAC).
 - ASAS-SN Sky Patrol V3, Shappee et al. (in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48). The original 20 December export used release `85548276addd484b`, serve ID `59a069d24cd114b7`, live update `43debb12c96a4b77`. The export used for the present nightly table includes 27 preliminary rows under live update `2f7333be048ab082`. Live rows may change.
-- ATLAS forced photometry, Tonry et al. (2018) and Smith et al. (2020).
+- ATLAS forced photometry: [Tonry et al. 2018](https://doi.org/10.1088/1538-3873/aabadf), [Smith et al. 2020](https://doi.org/10.1088/1538-3873/ab936e), [Heinze et al. 2018](https://doi.org/10.3847/1538-3881/aae47f) and Shingles et al. 2021, TNS AstroNote 2021-7.
+
+### Acknowledgements
+
+ASAS-SN is supported by the Gordon and Betty Moore Foundation through grants GBMF5490 and GBMF10501, by the Alfred P. Sloan Foundation through grants G-2021-14192 and G-2026-79678, and by the U.S. National Science Foundation through grant AST-2407205.
+
+This work has made use of data from the Asteroid Terrestrial-impact Last Alert System (ATLAS) project. The Asteroid Terrestrial-impact Last Alert System (ATLAS) project is primarily funded to search for near earth asteroids through NASA grants NN12AR55G, 80NSSC18K0284, and 80NSSC18K1575; byproducts of the NEO search include images and catalogs from the survey area. This work was partially funded by Kepler/K2 grant J1944/80NSSC19K0112 and HST GO-15889, and STFC grants ST/T000198/1 and ST/S006109/1. The ATLAS science products have been made possible through the contributions of the University of Hawaii Institute for Astronomy, the Queen's University Belfast, the Space Telescope Science Institute, the South African Astronomical Observatory, and The Millennium Institute of Astrophysics (MAS), Chile.
+
+This work has made use of data from the European Space Agency (ESA) mission [Gaia](https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC). [GAIA.md](GAIA.md) gives the full credit.
+
+### Data terms
+
+The survey data in this repository belong to the surveys and are included only so that the calculations can be repeated. Please obtain the data from the surveys for other work and cite them as above. The Gaia tables in the ZIP are ESA/Gaia/DPAC data under [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). `joint_transits.csv` is derived from Gaia data.
 
 AI assistants Claude and ChatGPT performed the data analysis, wrote the code and drafted the documentation for this project led by Rufus Krauss. Independent observations and checks are welcome.
