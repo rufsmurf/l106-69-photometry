@@ -1,0 +1,20 @@
+Own pixel photometry
+  sector  11    867 exposures of 30.0 min  sigma 0.10%  consecutive pairs above 4.5: 0 (highest pair 2.1)
+      single exposure at BTJD 1616.4311: +2.07%, 20.5 sigma
+  sector  12    871 exposures of 30.0 min  sigma 0.10%  consecutive pairs above 4.5: 0 (highest pair 2.6)
+  sector  38   3189 exposures of 10.0 min  sigma 0.16%  consecutive pairs above 4.5: 0 (highest pair 2.2)
+  sector  65  10206 exposures of  3.3 min  sigma 0.29%  consecutive pairs above 4.5: 0 (highest pair 2.1)
+  sector 100   8145 exposures of  3.3 min  sigma 0.25%  consecutive pairs above 4.5: 0 (highest pair 2.3)
+  sector 101   8286 exposures of  3.3 min  sigma 0.26%  consecutive pairs above 4.5: 0 (highest pair 2.5)
+  total 120.0 days
+QLP light curve
+  sector  11    867 exposures of 30.0 min  sigma 0.11%  consecutive pairs above 4.5: 0 (highest pair 2.0)
+      single exposure at BTJD 1616.4311: +1.13%, 10.0 sigma
+  sector  12    871 exposures of 30.0 min  sigma 0.22%  consecutive pairs above 4.5: 0 (highest pair 3.2)
+  sector  38   3189 exposures of 10.0 min  sigma 0.21%  consecutive pairs above 4.5: 0 (highest pair 1.8)
+  sector  65  10206 exposures of  3.3 min  sigma 0.38%  consecutive pairs above 4.5: 0 (highest pair 2.6)
+      single exposure at BTJD 3093.2638: +1.73%, 4.6 sigma
+  sector 100   8145 exposures of  3.3 min  sigma 0.24%  consecutive pairs above 4.5: 0 (highest pair 2.7)
+  sector 101   8286 exposures of  3.3 min  sigma 0.24%  consecutive pairs above 4.5: 0 (highest pair 2.5)
+      single exposure at BTJD 4118.8038: +1.10%, 4.7 sigma
+  total 120.0 days

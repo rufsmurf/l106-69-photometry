@@ -1,6 +1,6 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 25 December 2026 | Version 2.3 | Preliminary observing note**
+**Rufus Krauss | 26 December 2026 | Version 2.4 | Preliminary observing note**
 
 ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. On 17 December the ATLAS orange flux relative to field stars rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
 
@@ -168,6 +168,18 @@ Models 1 and 2 agree best with the observations. Model 4 agrees least well. The 
 
 [GAIA.md](GAIA.md) describes the astrometric calculation and sensitivity checks in more detail.
 
+### Search for earlier flares in TESS
+
+A flare on L 106-69 could imitate a short brightening. TESS observed the star in sectors 11, 12, 38, 65, 100 and 101 (2019-2026), for 120.0 days of usable data. We searched our own pixel photometry and the public QLP light curves of the same images, using a 0.6-day running median as the baseline.
+
+- **No two consecutive exposures were more than 4.5 sigma above the baseline.** The highest pair reached 2.6 sigma in our photometry and 3.2 sigma in QLP.
+- **One 30-minute exposure in sector 11 was high** (12 May 2019, BTJD 1616.4311): +2.1% in our photometry and +1.1% in QLP. It is probably an image artefact. About 98% of the extra light in the aperture fell in one pixel column, compared with 41% expected from our model of L 106-69. The neighbouring pixels did not brighten as they would for a star.
+- **Sectors 65, 100 and 101 have 200-second exposures and cover 61.7 days.** There, no single exposure rose by more than 1.3% in our photometry or 1.8% in QLP. A flare giving +30% in g for three minutes would give roughly 2-5% in at least one such exposure, assuming a 9000 K flare on a 3300 K star that contributes 74% of the combined g light.
+
+This suggests that such flares are not frequent. It does not exclude a flare on 18 December 2026. TESS observes redder light, and flares shorter than an exposure are diluted, especially in the 30-minute data. A slow outburst lasting days could be partly removed by the baseline.
+
+`tess_flares.py` repeats the search from the supplied light curves. It does not repeat the pixel photometry. ChatGPT made the photometry and Claude wrote this search. ChatGPT then repeated the search with separate code.
+
 ## If the background object is one star
 
 With source parallax set to zero, the catalogue position and proper motion place closest approach on 14 January 2027 at 5.7 mas. A new fit to the 73 usable transits without multiple peaks gives the same day, with a 95% range of 7-18 January and 0.8-8.7 mas. The extra light on 17, 18 and 21 December would be below 0.1%, and the peak in January about 20% in the combined g light (95% range 9% to more than 100%). This assumes a lens of 0.25 solar masses and that the background object supplies 26% of the combined g light. If it is one star, lensing does not explain the December measurements.
@@ -215,6 +227,9 @@ Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, 
 | `lens_models.csv` | Best-fit closest approaches and predicted excesses from 4,000 draws |
 | `visit.csv` | Individual ASAS-SN exposures on 18 December and supplied reference levels |
 | `check_visit.py` | Check of the 18 December visit using the straight-line reference method |
+| `tess_lightcurves.csv` | TESS light curves of six sectors: our pixel photometry and QLP |
+| `tess_flares.py`, `tess_flares.txt` | Search for flares in those light curves, with the output. Needs NumPy and SciPy |
+| `tess_sector11_difference.csv` | The high exposure of 12 May 2019 minus the median of the four exposures before and the four after it, with a small background correction, 11 by 11 pixels, in electrons per second |
 | `single_star.py`, `single_star.txt` | Closest approach and predicted light if the background object is one star, with the output |
 | [GAIA.md](GAIA.md) | Gaia methods, data selection and sensitivity checks |
 | [reproduce.py](reproduce.py) | Gaia trajectory calculation |
@@ -238,6 +253,8 @@ python3 reproduce.py
 The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
 
 ## Changes
+
+Version 2.4 adds the search for earlier flares in TESS data. No measurements changed.
 
 Version 2.3 adds how this star was found. No measurements changed.
 
@@ -272,6 +289,7 @@ Changes from version 1.1 to 2.0:
 - ESA Gaia mission and Gaia Data Processing and Analysis Consortium (DPAC).
 - ASAS-SN Sky Patrol V3, Shappee et al. (in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48). The original 20 December export used release `85548276addd484b`, serve ID `59a069d24cd114b7`, live update `43debb12c96a4b77`. The export used for the present nightly table includes 27 preliminary rows under live update `2f7333be048ab082`. Live rows may change.
 - ATLAS forced photometry: [Tonry et al. 2018](https://doi.org/10.1088/1538-3873/aabadf), [Smith et al. 2020](https://doi.org/10.1088/1538-3873/ab936e), [Heinze et al. 2018](https://doi.org/10.3847/1538-3881/aae47f) and Shingles et al. 2021, TNS AstroNote 2021-7.
+- TESS: [Ricker et al. 2015](https://doi.org/10.1117/1.JATIS.1.1.014003). QLP light curves: Huang et al. 2020, RNAAS 4, [204](https://doi.org/10.3847/2515-5172/abca2e) and [206](https://doi.org/10.3847/2515-5172/abca2d), and [Kunimoto et al. 2021](https://doi.org/10.3847/2515-5172/ac2ef0). Data from MAST, [doi:10.17909/t9-r086-e880](https://doi.org/10.17909/t9-r086-e880). TIC 341702630.
 
 ### Acknowledgements
 
@@ -280,6 +298,8 @@ ASAS-SN is supported by the Gordon and Betty Moore Foundation through grants GBM
 This work has made use of data from the Asteroid Terrestrial-impact Last Alert System (ATLAS) project. The Asteroid Terrestrial-impact Last Alert System (ATLAS) project is primarily funded to search for near earth asteroids through NASA grants NN12AR55G, 80NSSC18K0284, and 80NSSC18K1575; byproducts of the NEO search include images and catalogs from the survey area. This work was partially funded by Kepler/K2 grant J1944/80NSSC19K0112 and HST GO-15889, and STFC grants ST/T000198/1 and ST/S006109/1. The ATLAS science products have been made possible through the contributions of the University of Hawaii Institute for Astronomy, the Queen's University Belfast, the Space Telescope Science Institute, the South African Astronomical Observatory, and The Millennium Institute of Astrophysics (MAS), Chile.
 
 This work has made use of data from the European Space Agency (ESA) mission [Gaia](https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC). [GAIA.md](GAIA.md) gives the full credit.
+
+This work includes data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for the TESS mission is provided by the NASA Explorer Program.
 
 ### Data terms
 
