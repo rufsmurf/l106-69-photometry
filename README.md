@@ -1,6 +1,6 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 26 December 2026 | Version 2.4 | Preliminary observing note**
+**Rufus Krauss | 27 December 2026 | Version 2.5 | Preliminary observing note**
 
 ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. On 17 December the ATLAS orange flux relative to field stars rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
 
@@ -130,6 +130,24 @@ ATLAS processed the same observations three times. One result was discarded beca
 
 ChatGPT used the first accepted reduction for its separate calculation. These reductions are repeated measurements of the same images.
 
+### OGLE
+
+Andrzej Udalski (OGLE) kindly provided the following photometry (private communication, December 2026, cited with permission).
+
+| Object | Date | Magnitude |
+|---|---|---|
+| Background object, OGLE-IV GD1999.28.14919 | calibrated value, date not given | I = 14.857, V-I = 1.069 |
+| Unresolved blend with L 106-69 | 13 May 2026 | I = 11.578 |
+| Unresolved blend with L 106-69 | night of 24-25 December 2026 | I = 11.585 |
+
+The statistical accuracy is about 0.01 mag. The zero-point uncertainty is also about 0.01 mag. If A and B are two stars, OGLE measures them together.
+
+- **December compared with May: -0.6 ± 1.3%.** A shared photometric zero point cancels in the comparison, assuming independent statistical errors. If the light was normal in May and L 106-69 itself was constant, any excess on 24-25 December was below 1.5% (one-sided 95% limit).
+- **This does not decide between lensing and constant light.** The four two-source models predict only 0.1-0.3% extra light in I that night, about a week after their predicted closest approach. It does not measure the light on 17, 18 or 21 December.
+- **The background object supplies 4.9 ± 0.1% of the blend in I.** With V = 14.4 for L 106-69, estimated from Gaia, it supplies about 20% in V. If A gives 55% of that light, its share is about 2.7% in I and 11% in V. This agrees with the trend of the fractions assumed below, which are unchanged.
+
+Under the single-source catalogue solution, the predicted peak around 14 January 2027 is about 4% in I. `ogle_check.py` calculates the comparison between May and December, the I-band light fractions and the expected detection significance of a 4% rise.
+
 ## Comparison with the lens models
 
 The Gaia DR4 main catalogue has one entry for the background object, 5845300239062160512. Epoch data are also published under 5845300239062160384, which has no entry in the main catalogue. The evidence that there are two stars, A and B, comes from the individual along-scan measurements. After excluding one transit flagged as blended, 28 paired transits suggest a separation of about 154 mas between A and B at epoch 2017.5.
@@ -198,7 +216,7 @@ The epoch data favour two stars. Gaia recorded more than one peak in 30 of the 3
 - The image model has substantial residuals and shares observations with the centroid analysis. The four trajectories are not independent predictions.
 - The estimated light fractions depend on the interpretation of the background pair. The available Gaia G measurements of A and B are few and unpaired.
 - A flare, other variability of L 106-69 or photometric errors could account for some or all of the excess.
-- The two analyses were carried out by AI assistants using the same public observations. They have not been independently reviewed by astronomers.
+- The two analyses were carried out by AI assistants using the same observations. They have not been independently reviewed by astronomers.
 
 ## Observations that would help
 
@@ -230,6 +248,7 @@ Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, 
 | `tess_lightcurves.csv` | TESS light curves of six sectors: our pixel photometry and QLP |
 | `tess_flares.py`, `tess_flares.txt` | Search for flares in those light curves, with the output. Needs NumPy and SciPy |
 | `tess_sector11_difference.csv` | The high exposure of 12 May 2019 minus the median of the four exposures before and the four after it, with a small background correction, 11 by 11 pixels, in electrons per second |
+| `ogle_check.py`, `ogle_check.txt` | What the OGLE magnitudes say about late December and the background light, with the output. Needs NumPy |
 | `single_star.py`, `single_star.txt` | Closest approach and predicted light if the background object is one star, with the output |
 | [GAIA.md](GAIA.md) | Gaia methods, data selection and sensitivity checks |
 | [reproduce.py](reproduce.py) | Gaia trajectory calculation |
@@ -253,6 +272,8 @@ python3 reproduce.py
 The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
 
 ## Changes
+
+Version 2.5 adds OGLE-IV photometry of the background object and the blend. No earlier measurements or models changed.
 
 Version 2.4 adds the search for earlier flares in TESS data. No measurements changed.
 
@@ -289,9 +310,12 @@ Changes from version 1.1 to 2.0:
 - ESA Gaia mission and Gaia Data Processing and Analysis Consortium (DPAC).
 - ASAS-SN Sky Patrol V3, Shappee et al. (in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48). The original 20 December export used release `85548276addd484b`, serve ID `59a069d24cd114b7`, live update `43debb12c96a4b77`. The export used for the present nightly table includes 27 preliminary rows under live update `2f7333be048ab082`. Live rows may change.
 - ATLAS forced photometry: [Tonry et al. 2018](https://doi.org/10.1088/1538-3873/aabadf), [Smith et al. 2020](https://doi.org/10.1088/1538-3873/ab936e), [Heinze et al. 2018](https://doi.org/10.3847/1538-3881/aae47f) and Shingles et al. 2021, TNS AstroNote 2021-7.
+- OGLE-IV: Udalski, A., Szymański, M. K. and Szymański, G. 2015, Acta Astronomica 65, 1, [paper](https://scixplorer.org/abs/2015AcA....65....1U/abstract). Magnitudes: A. Udalski, private communication, December 2026.
 - TESS: [Ricker et al. 2015](https://doi.org/10.1117/1.JATIS.1.1.014003). QLP light curves: Huang et al. 2020, RNAAS 4, [204](https://doi.org/10.3847/2515-5172/abca2e) and [206](https://doi.org/10.3847/2515-5172/abca2d), and [Kunimoto et al. 2021](https://doi.org/10.3847/2515-5172/ac2ef0). Data from MAST, [doi:10.17909/t9-r086-e880](https://doi.org/10.17909/t9-r086-e880). TIC 341702630.
 
 ### Acknowledgements
+
+I thank Andrzej Udalski for providing the OGLE-IV photometry and its uncertainties.
 
 ASAS-SN is supported by the Gordon and Betty Moore Foundation through grants GBMF5490 and GBMF10501, by the Alfred P. Sloan Foundation through grants G-2021-14192 and G-2026-79678, and by the U.S. National Science Foundation through grant AST-2407205.
 
@@ -302,6 +326,8 @@ This work has made use of data from the European Space Agency (ESA) mission [Gai
 This work includes data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for the TESS mission is provided by the NASA Explorer Program.
 
 ### Data terms
+
+The OGLE magnitudes are included with permission from A. Udalski. Please cite Udalski et al. (2015) if you use them.
 
 The survey data in this repository belong to the surveys and are included only so that the calculations can be repeated. Please obtain the data from the surveys for other work and cite them as above. The Gaia tables in the ZIP are ESA/Gaia/DPAC data under [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). `joint_transits.csv` is derived from Gaia data.
 
