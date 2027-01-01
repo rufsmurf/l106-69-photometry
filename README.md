@@ -1,16 +1,41 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 1 January 2027 | Version 2.6 | Preliminary observing note**
+**Rufus Krauss | 1 January 2027 | Version 2.6.1 | Preliminary observing note**
 
-ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. My own measurement of the four ATLAS orange images of 17 December gives **6.1 ± 1.4% extra light**. The ATLAS forced photometry of the same images agrees.
+## What was seen?
 
-**The December microlensing hypothesis involves three stars.** L 106-69 is the nearby red dwarf that would act as the lens. Far behind it there are probably two stars close together on the sky, called A and B below. The pair is supported by individual Gaia measurements but is not proven.
+Two surveys recorded extra light at the position of L 106-69 on three nights.
 
-If they are two stars, L 106-69 may have passed almost directly in front of star A and magnified its light. In this interpretation, star B was too far from the lens on the sky to be magnified noticeably. Four fits to Gaia DR4 epoch data, which all assume that A and B are two separate stars, place L 106-69 closest to A on 17–18 December.
+| Date | Survey | Filter | Extra light |
+|---|---|---|---:|
+| 17 December 2026 | ATLAS | Orange | **6.1 ± 1.4%** |
+| 18 December 2026 | ASAS-SN | g | **29.8 ± 7.7%** |
+| 21 December 2026 | ASAS-SN | g | **13.6 ± 5.1%** |
 
-The timing and the measured increases are consistent with some of the lens models. A flare, other variability of the red dwarf or photometric errors remain possible.
+The table gives ChatGPT's direct measurement of the four ATLAS images and Claude's ASAS-SN results. ATLAS forced photometry of the same four images agrees within the uncertainties.
 
-I would particularly like to hear from anyone with images of this field taken between **10 and 31 December 2026**. Late January or February observations with the same equipment would provide a useful reference.
+## How certain is it?
+
+**The timing and the measured increases are consistent with some microlensing models. The cause remains uncertain.**
+
+The microlensing hypothesis involves three stars. L 106-69 is a nearby red dwarf. Gaia measurements suggest that the background object may be two stars, A and B. If so, L 106-69 may have passed almost directly in front of A and magnified its light. B would have been too far to one side for noticeable magnification.
+
+Four fits to Gaia DR4 epoch data, all assuming two background stars, place the closest approach to A on 17–18 December.
+
+Both surveys observed from the same site in South Africa. Both ASAS-SN observations were in twilight, and the 21 December result alone is weak evidence. A flare, other variability of the red dwarf or measurement errors remain possible. Astronomers have not independently reviewed the analysis.
+
+## What is still missing?
+
+- A light curve showing the shape and duration of the peak.
+- Confirmation from another observing site.
+- Proof that A and B are separate stars.
+- Matching reference observations for any additional December images, taken with the same telescope, camera and filter.
+
+## How you can help
+
+I would particularly like to hear from anyone with images of this field taken between **10 and 31 December 2026**.
+
+If you have December images, please observe the field again in **late January or February 2027** with the same equipment to establish a reference brightness.
 
 ## How this star was found
 
@@ -24,11 +49,12 @@ The passage itself was not a new prediction. The same day, a literature check sh
 
 ## Measurements
 
-The ASAS-SN values are increases in the combined, unresolved light over its reference level. The primary ATLAS value is a difference in percentage points between normalised fluxes. It corresponds to a relative increase of 6.0%. The two columns give analyses of the same observations. Exposure counts refer to the primary analysis. The ChatGPT values are given as results only. The files here reproduce the primary analysis.
+The ASAS-SN values are increases in the combined, unresolved light over its reference level. ATLAS appears twice, for the same four exposures. The direct measurement on the images is the main result and is a relative increase. Claude's forced-photometry result is a difference of 6.1 percentage points (pp) between normalised fluxes, corresponding to a relative increase of 6.0%. ChatGPT's result is reported as a relative increase. The two columns give analyses of the same observations. Exposure counts refer to the primary analysis. The ChatGPT values are given as results only. The files here reproduce the calculations in the Claude column. For the direct measurement, the uncertainty of 1.2% combines in quadrature the 0.9% scatter across 54 other nights and the 0.8% scatter among 59 quiet field stars on 17 December. The 6.1 ± 1.4% at the top of this page is the ChatGPT value, which has the larger uncertainty.
 
 | Date and time (UTC) | Survey | Filter | Exposures | Claude | ChatGPT |
 |---|---|---|---:|---:|---:|
-| 17 Dec 2026 01:52 | ATLAS South Africa | o | 4 | +6.1 ± 1.9 pp | +8.4 ± 2.8% |
+| 17 Dec 2026 01:52 | ATLAS South Africa, measured on the images | o | 4 | +6.2 ± 1.2% | +6.1 ± 1.4% |
+| 17 Dec 2026 01:52 | ATLAS South Africa, forced photometry | o | 4 | +6.1 ± 1.9 pp | +8.4 ± 2.8% |
 | 18 Dec 2026 02:20 | ASAS-SN | g | 8 | +29.8 ± 7.7% | +21.2 ± 10.9% |
 | 21 Dec 2026 02:08 | ASAS-SN | g | 9 | +13.6 ± 5.1% | +10.2 ± 3.6% |
 
@@ -130,7 +156,7 @@ ATLAS processed the same observations three times. One result was discarded beca
 
 ChatGPT used the first accepted reduction for its separate calculation. These reductions are repeated measurements of the same images.
 
-**Direct measurement on the images.** I also measured the four ATLAS images of 17 December directly, without the ATLAS photometry, and compared L 106-69 with up to 40 of the nearest suitable stars on each image. The unresolved light was 6.1 ± 1.4% brighter than normal. All four images show the increase. None of the 54 other nights with the same telescope reached it; the highest was 2.3%. The peak pixels were at 23-29% of the saturation level given in the image headers. A joint correction for airmass, image sharpness, sky level, camera position and slow variations lowers the value to 4.5%. The increase does not show by itself whether it was microlensing or a flare. `atlas_images.py` repeats a second, separate calculation that gives 6.2%. The tables on this page still use the ATLAS forced photometry.
+**Direct measurement on the images.** ChatGPT measured the four ATLAS images of 17 December directly, without using the ATLAS forced photometry, and compared L 106-69 with up to 40 of the nearest suitable stars on each image. The unresolved light was 6.1 ± 1.4% brighter than normal. All four images show the increase. None of the 54 other nights with the same telescope reached it; the highest was 2.3%. The peak pixels were at 23-29% of the saturation level given in the image headers. A joint correction for airmass, image sharpness, sky level, camera position and slow variations lowers the value to 4.5%. The increase does not show by itself whether it was microlensing or a flare. `atlas_images.py` repeats Claude's separate calculation, which gives 6.2 ± 1.2%.
 
 ### OGLE
 
@@ -173,7 +199,7 @@ Times and minimum separations are best-fit values, with the 16th-84th percentile
 
 ### Predicted excess in the combined light
 
-Model entries give relative increases in percent, with the median and the 16th-84th percentiles from 4,000 draws evaluated at the observation times. The primary ATLAS measurement is in percentage points and corresponds to a relative increase of 6.0%. Other measurements are reported in percent.
+Model entries give relative increases in percent, with the median and the 16th-84th percentiles from 4,000 draws evaluated at the observation times. The ATLAS column lists the direct measurement first and the forced photometry (FP) second. The FP value from Claude is in percentage points and corresponds to a relative increase of 6.0%. Other measurements are reported in percent.
 
 | Model or measurement | 17 Dec, ATLAS o | 18 Dec, ASAS-SN g | 21 Dec, ASAS-SN g |
 |---|---:|---:|---:|
@@ -181,8 +207,8 @@ Model entries give relative increases in percent, with the median and the 16th-8
 | 2 | 5.3 (3.8-7.3) | 28.8 (17.2-51.8) | 8.8 (6.8-11.3) |
 | 3 | 3.1 (2.0-5.1) | 10.8 (7.1-16.5) | 4.5 (3.1-6.8) |
 | 4 | 2.5 (1.7-3.8) | 8.0 (5.4-11.9) | 3.4 (2.3-5.1) |
-| Measured, Claude | 6.1 ± 1.9 pp | 29.8 ± 7.7 | 13.6 ± 5.1 |
-| Measured, ChatGPT | 8.4 ± 2.8 | 21.2 ± 10.9 | 10.2 ± 3.6 |
+| Measured, Claude | 6.2 ± 1.2; FP 6.1 ± 1.9 pp | 29.8 ± 7.7 | 13.6 ± 5.1 |
+| Measured, ChatGPT | 6.1 ± 1.4; FP 8.4 ± 2.8 | 21.2 ± 10.9 | 10.2 ± 3.6 |
 
 Models 1 and 2 agree best with the observations. Model 4 agrees least well. The comparison was made retrospectively.
 
@@ -208,7 +234,7 @@ The epoch data favour two stars. Gaia recorded more than one peak in 30 of the 3
 
 ## What remains uncertain
 
-- It is not proven that the background object is two stars. All four models depend on this. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). The next section gives the prediction for that case.
+- It is not proven that the background object is two stars. All four models depend on this. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). The section [If the background object is one star](#if-the-background-object-is-one-star) gives the prediction for that case.
 - The December ASAS-SN measurements are provisional. The result on 18 December is sensitive to exposure selection.
 - Both ASAS-SN nights were observed in twilight. The earlier twilight nights show more scatter than dark nights. A colour-dependent twilight effect specific to these two nights cannot be excluded.
 - There is no good ASAS-SN night between 30 August and 18 December 2026. The onset of the brightening is therefore poorly constrained.
@@ -234,7 +260,7 @@ Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, 
 
 | File | Contents |
 |---|---|
-| `measurements.csv` | The three observing times, exposure counts and results of both analyses |
+| `measurements.csv` | The three observing times, exposure counts and results of both analyses. For ATLAS this file holds the forced photometry |
 | `asassn_nightly.csv` | Nightly ASAS-SN measurements and historical comparison, with the scatter of all nights in the errors |
 | `asassn_nightly.py` | ASAS-SN nightly calculation. Run `python3 asassn_nightly.py asassn_export.csv` |
 | `asassn_twilight.py`, `asassn_twilight.txt` | Scatter on earlier twilight nights, used for the uncertainties of 18 and 21 December |
@@ -245,7 +271,7 @@ Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, 
 | `atlas/latest`, `atlas/first` | The ATLAS forced photometry used: target and four field stars |
 | `atlas_images.py` | Direct measurement of L 106-69 on ATLAS images compared with other nights. Needs NumPy |
 | `atlas_image_fluxes.csv`, `atlas_image_list.csv` | Fluxes measured on 258 orange images of ATLAS South Africa, and the list of images |
-| [METHOD.md](METHOD.md), `nearest_stars.py` | How I compare the star with its 40 nearest neighbours on new images, with code and an invented example. It contains no new measurements |
+| [METHOD.md](METHOD.md), `nearest_stars.py` | How I compare the star with its 40 nearest neighbours on new images, how the error is estimated, with code and an invented example. It contains no new measurements |
 | `lens_models.py` | Expected light changes for the four trajectories. Reads the ZIP and `measurements.csv`. Needs NumPy and Astropy |
 | `lens_models.csv` | Best-fit closest approaches and predicted excesses from 4,000 draws |
 | `visit.csv` | Individual ASAS-SN exposures on 18 December and supplied reference levels |
@@ -277,6 +303,8 @@ python3 reproduce.py
 The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
 
 ## Changes
+
+Version 2.6.1 has a clearer introduction, lists the direct ATLAS measurement in the tables and explains the error estimate in METHOD.md better. No measurements or models changed.
 
 Version 2.6 adds a direct measurement of the ATLAS images of 17 December and a page about the method. The wording about the lens is more cautious. No earlier measurements or models changed.
 
