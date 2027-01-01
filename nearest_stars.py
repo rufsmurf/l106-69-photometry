@@ -10,8 +10,11 @@ error. Use 0 for stars that were picked because they looked stable, since they
 would make the error too small. The first night is the reference. Leave a cell empty
 if the star is not usable that night.
 
-At least 41 other stars must be usable each night, including 10 test stars close
-to the target. Aligning and adding the images is not part of this script.
+With the default of 40 neighbours, each later night with a usable target needs at
+least 41 other stars that are usable on both that night and the reference night. At
+least 10 of them must be test stars within the selected radius. The default radius of
+0.25 degrees gives the error near the target, --radius 180 the error over the whole
+field. Aligning and adding the images is not part of this script.
 Needs only numpy. See METHOD.md for the explanation.
 """
 import argparse
