@@ -1,18 +1,20 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 1 January 2027 | Version 2.6.1 | Preliminary observing note**
+**Rufus Krauss | 2 January 2027 | Version 2.7 | Preliminary observing note**
 
 ## What was seen?
 
-Two surveys recorded extra light at the position of L 106-69 on three nights.
+Two surveys recorded extra light at the position of L 106-69 on three nights. On 27 and 29 December, the measurements were consistent with the usual brightness.
 
 | Date | Survey | Filter | Extra light |
 |---|---|---|---:|
 | 17 December 2026 | ATLAS | Orange | **6.1 ± 1.4%** |
 | 18 December 2026 | ASAS-SN | g | **29.8 ± 7.7%** |
 | 21 December 2026 | ASAS-SN | g | **13.6 ± 5.1%** |
+| 27 December 2026 | ATLAS | Orange | 0.8 ± 2.6% |
+| 29 December 2026 | ASAS-SN | g | 3.0 ± 4.7% |
 
-The table gives ChatGPT's direct measurement of the four ATLAS images and Claude's ASAS-SN results. ATLAS forced photometry of the same four images agrees within the uncertainties.
+For 17 December the table gives ChatGPT's direct measurement of the four ATLAS images. The other values are Claude's. The 27 December value comes from ATLAS forced photometry. For 17 December, ATLAS forced photometry of the same four images agrees within the uncertainties.
 
 ## How certain is it?
 
@@ -22,7 +24,9 @@ The microlensing hypothesis involves three stars. L 106-69 is a nearby red dwarf
 
 Four fits to Gaia DR4 epoch data, all assuming two background stars, place the closest approach to A on 17–18 December.
 
-Both surveys observed from the same site in South Africa. Both ASAS-SN observations were in twilight, and the 21 December result alone is weak evidence. A flare, other variability of the red dwarf or measurement errors remain possible. Astronomers have not independently reviewed the analysis.
+On 27 and 29 December, the four two-source models predict median increases of just 0.1–0.4%, much smaller than the measurement uncertainties. A flare that had already faded would also fit these two measurements.
+
+Both surveys observed from the same site in South Africa. The ASAS-SN observations of 18 and 21 December were in twilight, and the 21 December result alone is weak evidence. A flare, other variability of the red dwarf or measurement errors remain possible. Astronomers have not independently reviewed the analysis.
 
 ## What is still missing?
 
@@ -45,20 +49,22 @@ From the Gaia Catalogue of Nearby Stars they selected 10,930 stars with parallax
 
 The background object had a poor Gaia fit, so its individual measurements were examined. Those with multiple light peaks pointed to 16-18 December 2026 instead. Only then were public ASAS-SN data checked, and they showed extra light on 18 December.
 
-The passage itself was not a new prediction. The same day, a literature check showed that Klüter et al. had listed it in 2018 (see Earlier predictions). A first note was posted here on 20 December. The ATLAS data and the ASAS-SN data of 21 December were added on 24 December.
+The passage itself was not a new prediction. The same day, a literature check showed that Klüter et al. had listed it in 2018 (see Earlier predictions). A first note was posted here on 20 December. The ATLAS data and the ASAS-SN data of 21 December were added on 24 December. The measurements of 27 and 29 December were added on 2 January 2027.
 
 ## Measurements
 
-The ASAS-SN values are increases in the combined, unresolved light over its reference level. ATLAS appears twice, for the same four exposures. The direct measurement on the images is the main result and is a relative increase. Claude's forced-photometry result is a difference of 6.1 percentage points (pp) between normalised fluxes, corresponding to a relative increase of 6.0%. ChatGPT's result is reported as a relative increase. The two columns give analyses of the same observations. Exposure counts refer to the primary analysis. The ChatGPT values are given as results only. The files here reproduce the calculations in the Claude column. For the direct measurement, the uncertainty of 1.2% combines in quadrature the 0.9% scatter across 54 other nights and the 0.8% scatter among 59 quiet field stars on 17 December. The 6.1 ± 1.4% at the top of this page is the ChatGPT value, which has the larger uncertainty.
+The ASAS-SN values are increases in the combined, unresolved light over its reference level. For 17 December ATLAS appears twice, for the same four exposures. The direct measurement on the images is the main result and is a relative increase. Claude's forced-photometry results are differences in percentage points (pp) between normalised fluxes. The differences of 7.5 and 0.8 points correspond to relative increases of 7.4% and 0.8%. ChatGPT's results are reported as relative increases. The two columns use the same underlying observations. Exposure counts refer to Claude's analysis. For 18 and 21 December, the ChatGPT column retains the ASAS-SN estimates published in version 2.6.1. The ChatGPT results are listed for comparison, without reproduction scripts. The ASAS-SN scripts start from the exported light curve, `atlas_nightly.py` from the forced-photometry measurements, and `atlas_images.py` from the extracted aperture fluxes. The original image extraction is not repeated here. For the direct measurement, the uncertainty of 1.2% combines in quadrature the 0.9% scatter across 54 other nights and the 0.8% scatter among 59 quiet field stars on 17 December. The 6.1 ± 1.4% at the top of this page is the ChatGPT value, which has the larger uncertainty.
 
 | Date and time (UTC) | Survey | Filter | Exposures | Claude | ChatGPT |
 |---|---|---|---:|---:|---:|
 | 17 Dec 2026 01:52 | ATLAS South Africa, measured on the images | o | 4 | +6.2 ± 1.2% | +6.1 ± 1.4% |
-| 17 Dec 2026 01:52 | ATLAS South Africa, forced photometry | o | 4 | +6.1 ± 1.9 pp | +8.4 ± 2.8% |
+| 17 Dec 2026 01:52 | ATLAS South Africa, forced photometry | o | 4 | +7.5 ± 2.6 pp | +6.5 ± 3.0% |
 | 18 Dec 2026 02:20 | ASAS-SN | g | 8 | +29.8 ± 7.7% | +21.2 ± 10.9% |
 | 21 Dec 2026 02:08 | ASAS-SN | g | 9 | +13.6 ± 5.1% | +10.2 ± 3.6% |
+| 27 Dec 2026 01:57 | ATLAS South Africa, forced photometry | o | 3 | +0.8 ± 2.6 pp | +0.6 ± 3.0% |
+| 29 Dec 2026 01:58 | ASAS-SN | g | 8 | +3.0 ± 4.7% | +2.6 ± 5.5% |
 
-Both surveys observed from Sutherland, South Africa, on different nights. ASAS-SN used cameras bm, bn and bp. The target was 40 degrees above the horizon on both ASAS-SN nights. The Sun was 12 and 14 degrees below the horizon respectively. During the ATLAS observations the target was at 37 degrees and the Sun at -17 degrees.
+All measurements in this table were made at Sutherland, South Africa. The ATLAS and ASAS-SN measurements retained here are from different nights. The ASAS-SN measurements used cameras bm, bn and bp. On 18 and 21 December the target was 40 degrees above the horizon during the ASAS-SN observations, and the Sun was 12 and 14 degrees below it. On 29 December the target was at 42 degrees and the Sun at -17 degrees. During the ATLAS observations the target was at 37 degrees on 17 December and 42 degrees on 27 December, with the Sun at -17 degrees both times.
 
 The December ASAS-SN rows are preliminary and may change.
 
@@ -107,7 +113,9 @@ The measurement aperture is centred on the background object. Over the years L 1
 
 The primary analysis uses medians by camera in intervals of 365.25 days starting at JD 2458000, with more than 20 reference exposures each. For measurements from 1 January 2025 onward, a single reference interval ending before 1 December 2026 is used. The preceding annual reference sample extends into September 2025 and therefore overlaps this interval. Nights are grouped by floor(jd - 0.3). Across 1,080 earlier nights since 2018 with at least five good exposures, the nightly scatter was 3.0%. The largest earlier increase was 12.3%.
 
-Both December nights were observed in twilight. Nineteen earlier nights from Sutherland with the Sun between -16 and -10 degrees give a mean change of 0.0 ± 1.1%, a scatter of 4.6% and a largest increase of 9.7%. There is no sign of a fixed offset, so none is subtracted. The larger scatter of 4.6% is used in the uncertainties of 18 and 21 December. With this uncertainty the 21 December result on its own is weak evidence. `asassn_twilight.py` repeats the calculation.
+The nights of 18 and 21 December were observed in twilight. Nineteen earlier nights from Sutherland with the Sun between -16 and -10 degrees give a mean change of 0.0 ± 1.1%, a scatter of 4.6% and a largest increase of 9.7%. There is no sign of a fixed offset, so none is subtracted. The larger scatter of 4.6% is used in the uncertainties of 18 and 21 December. With this uncertainty the 21 December result on its own is weak evidence. `asassn_twilight.py` repeats the calculation.
+
+On 29 December the Sun was 16.9 degrees below the horizon, just outside that twilight range. The uncertainty of 4.7% therefore uses the scatter of 3.0% of all earlier nights. Eight of the nine exposures pass the quality cut. ASAS-SN also took three exposures each on 27 December, 30 December and 1 January. None of these three visits has the five good exposures required here.
 
 A separate ChatGPT analysis did subtract a twilight offset for each camera, estimated from seven, two and four earlier measurements. That gives +25.7 ± 7.1% on 18 December and +10.4 ± 4.1% on 21 December. It is not adopted here because the larger sample of nineteen nights shows no significant offset. A small offset is not excluded.
 
@@ -133,7 +141,7 @@ The formal uncertainty of the eight-exposure straight-line result is 4.25 percen
 
 ### ASAS-SN comparison stars
 
-The same selection and reference method was applied to the comparison stars. On 18 December all ten had six accepted exposures from bn and bp and none from bm. The target also had two from bm. With bn and bp alone the target excess is 33.7%.
+We applied the same selection criteria and reference method to the comparison stars. On 18 December all ten had six accepted exposures from bn and bp and none from bm. The target also had two from bm. With bn and bp alone the target excess is 33.7%.
 
 | Night | Stars | Median change | Largest increase |
 |---|---:|---:|---:|
@@ -146,15 +154,24 @@ The star with the largest increase on 21 December had an uncertainty of 13 perce
 
 Two analyses of the same four exposures show extra light. Neither establishes microlensing. The target is bright, at magnitude 12.8 in orange, and the position of the ATLAS forced photometry is fixed on the background object.
 
-**Forced photometry.** Four exposures were available on 17 December. The target is divided by the median of four field stars, each first divided by its own median before 11 December. On 17 December this gives +8.8%, against a median of +2.7% on the five nights in the preceding 60 days. The difference is 6.1 percentage points. The uncertainty of 1.9 points is the scatter of those five nights. Among 44 earlier nights treated in the same way, the largest difference was 4.1 points. `atlas_nightly.py` repeats the calculation for both accepted reductions.
+**Forced photometry.** Four exposures were available on 17 December and three on 27 December. For each star, including L 106-69, we divided the nightly median flux by its median over nights before 11 December. We then divided the normalised flux of L 106-69 by the median normalised flux of the four comparison stars. In the latest reduction this gives +9.2% on 17 December and +2.6% on 27 December, against a median of +1.7% on the five nights in the 60 days before 11 December. Using the unrounded values, the differences are 7.5 percentage points on 17 December and 0.8 percentage points on 27 December. The standard deviation of the differences on 44 earlier nights was 2.6 percentage points. Four comparison stars were available on 43 of those nights and three on one. Expressed as relative changes, the same 44 nights also give a scatter of 2.6%. The largest difference among those nights was 10.7 points, so in this reduction the increase of 17 December is not exceptional on its own. `atlas_nightly.py` repeats the calculation for all three accepted reductions.
 
-ATLAS processed the same observations three times. One result was discarded because 5-9% of the measurements failed. The two accepted reductions gave increases of 6.8 and 6.1 points in the primary analysis. The target measurements on 17 December were identical in both reductions. The difference came from the comparison stars.
+We requested the ATLAS forced photometry six times. The values can change between requests. Three results were discarded because too many of the measurements failed. The three accepted reductions give for 17 December:
 
-- Two comparison stars, 5845300445210992384 and 5845299517498001152, differed by at most 0.31 percentage points from their recent levels in both reductions. Each comparison star is measured against the other four objects, including the target.
-- In the first accepted reduction all four remained within 0.7 points.
-- In the latest reduction the other two differed by +7.9 and -5.2 points. Both also had outliers beyond -20 points on earlier nights.
+| Reduction | Difference | Largest of 44 earlier nights |
+|---|---:|---:|
+| First, 23 December | +6.8 ± 1.6 pp | +4.1 pp |
+| Second, 24 December | +6.1 ± 1.9 pp | +4.1 pp |
+| Third and latest, 28 December | +7.5 ± 2.6 pp | +10.7 pp |
 
-ChatGPT used the first accepted reduction for its separate calculation. These reductions are repeated measurements of the same images.
+Version 2.6.1 used the second reduction. We now use the third because it is the only one of the three that includes 27 December.
+
+- Two comparison stars, 5845300445210992384 and 5845299517498001152, stayed within about half a percentage point of their recent levels on 17 December in all three reductions. Each comparison star is measured against the other four objects, including the target.
+- In the first reduction all four remained within 0.7 points.
+- The other two differed by +7.9 and -5.2 points in the second reduction, and by +1.7 and -4.9 points in the latest. In both reductions these two also had outliers beyond -20 points on earlier nights.
+- On 27 December all four comparison stars remained within 0.6 points.
+
+ChatGPT used the latest reduction for its separate calculation. An earlier calculation with the first reduction gave +8.4 ± 2.8%. These reductions are repeated measurements of the same images.
 
 **Direct measurement on the images.** ChatGPT measured the four ATLAS images of 17 December directly, without using the ATLAS forced photometry, and compared L 106-69 with up to 40 of the nearest suitable stars on each image. The unresolved light was 6.1 ± 1.4% brighter than normal. All four images show the increase. None of the 54 other nights with the same telescope reached it; the highest was 2.3%. The peak pixels were at 23-29% of the saturation level given in the image headers. A joint correction for airmass, image sharpness, sky level, camera position and slow variations lowers the value to 4.5%. The increase does not show by itself whether it was microlensing or a flare. `atlas_images.py` repeats Claude's separate calculation, which gives 6.2 ± 1.2%.
 
@@ -195,22 +212,22 @@ The four trajectories use two ways of measuring star A in Gaia DR4, each with it
 | 3 | Image model | Fixed at zero | 17 Dec 21:18 | 5.4 (4.1-6.8) mas |
 | 4 | Image model | Fitted | 17 Dec 13:14 | 6.3 (5.0-7.6) mas |
 
-Times and minimum separations are best-fit values, with the 16th-84th percentiles of 4,000 draws in brackets. The percentiles exclude orbital motion of the pair and calibration errors. The differences between the models are much larger than the rounding of the times to the minute.
+The times and minimum separations are best-fit values. The ranges in brackets give the 16th and 84th percentiles of the minimum separation from 4,000 draws. The percentiles exclude orbital motion of the pair and calibration errors. The differences between the models are much larger than the rounding of the times to the minute.
 
 ### Predicted excess in the combined light
 
-Model entries give relative increases in percent, with the median and the 16th-84th percentiles from 4,000 draws evaluated at the observation times. The ATLAS column lists the direct measurement first and the forced photometry (FP) second. The FP value from Claude is in percentage points and corresponds to a relative increase of 6.0%. Other measurements are reported in percent.
+Model entries give relative increases in percent, with the median and the 16th-84th percentiles from 4,000 draws evaluated at the observation times. The column for 17 December lists the direct measurement first and the forced photometry (FP) second. The FP values from Claude are in percentage points. Other measurements are reported in percent.
 
-| Model or measurement | 17 Dec, ATLAS o | 18 Dec, ASAS-SN g | 21 Dec, ASAS-SN g |
-|---|---:|---:|---:|
-| 1 | 5.9 (4.2-7.9) | 42.8 (22.8-75.9) | 10.9 (8.2-13.7) |
-| 2 | 5.3 (3.8-7.3) | 28.8 (17.2-51.8) | 8.8 (6.8-11.3) |
-| 3 | 3.1 (2.0-5.1) | 10.8 (7.1-16.5) | 4.5 (3.1-6.8) |
-| 4 | 2.5 (1.7-3.8) | 8.0 (5.4-11.9) | 3.4 (2.3-5.1) |
-| Measured, Claude | 6.2 ± 1.2; FP 6.1 ± 1.9 pp | 29.8 ± 7.7 | 13.6 ± 5.1 |
-| Measured, ChatGPT | 6.1 ± 1.4; FP 8.4 ± 2.8 | 21.2 ± 10.9 | 10.2 ± 3.6 |
+| Model or measurement | 17 Dec, ATLAS o | 18 Dec, ASAS-SN g | 21 Dec, ASAS-SN g | 27 Dec, ATLAS o | 29 Dec, ASAS-SN g |
+|---|---:|---:|---:|---:|---:|
+| 1 | 5.9 (4.2-7.9) | 42.8 (22.8-75.9) | 10.9 (8.2-13.7) | 0.2 (0.2-0.3) | 0.4 (0.3-0.4) |
+| 2 | 5.3 (3.8-7.3) | 28.8 (17.2-51.8) | 8.8 (6.8-11.3) | 0.2 (0.2-0.2) | 0.3 (0.3-0.4) |
+| 3 | 3.1 (2.0-5.1) | 10.8 (7.1-16.5) | 4.5 (3.1-6.8) | 0.2 (0.1-0.2) | 0.3 (0.2-0.4) |
+| 4 | 2.5 (1.7-3.8) | 8.0 (5.4-11.9) | 3.4 (2.3-5.1) | 0.1 (0.1-0.2) | 0.2 (0.2-0.3) |
+| Measured, Claude | 6.2 ± 1.2; FP 7.5 ± 2.6 pp | 29.8 ± 7.7 | 13.6 ± 5.1 | FP 0.8 ± 2.6 pp | 3.0 ± 4.7 |
+| Measured, ChatGPT | 6.1 ± 1.4; FP 6.5 ± 3.0 | 21.2 ± 10.9 | 10.2 ± 3.6 | FP 0.6 ± 3.0 | 2.6 ± 5.5 |
 
-Models 1 and 2 agree best with the observations. Model 4 agrees least well. The comparison was made retrospectively.
+Models 1 and 2 agree best with the observations of 17, 18 and 21 December. Model 4 agrees least well. All four agree with the later two nights, which therefore do not separate the models. The comparison was made retrospectively.
 
 [GAIA.md](GAIA.md) describes the astrometric calculation and sensitivity checks in more detail.
 
@@ -236,10 +253,10 @@ The epoch data favour two stars. Gaia recorded more than one peak in 30 of the 3
 
 - It is not proven that the background object is two stars. All four models depend on this. The DR4 main catalogue fits it as a single star. That fit is poor (RUWE 4.9). The section [If the background object is one star](#if-the-background-object-is-one-star) gives the prediction for that case.
 - The December ASAS-SN measurements are provisional. The result on 18 December is sensitive to exposure selection.
-- Both ASAS-SN nights were observed in twilight. The earlier twilight nights show more scatter than dark nights. A colour-dependent twilight effect specific to these two nights cannot be excluded.
+- The ASAS-SN nights of 18 and 21 December were observed in twilight. The scatter was 4.6% on the 19 earlier twilight nights, compared with 3.0% across all 1,080 earlier nights. A colour-dependent twilight effect specific to these two nights cannot be excluded.
 - There is no good ASAS-SN night between 30 August and 18 December 2026. The onset of the brightening is therefore poorly constrained.
-- Both surveys observed from the same site. The three measurements are on different nights and in two different filters.
-- Unstable comparison stars limit the weight of the ATLAS forced photometry. The direct measurement uses the same four images with other comparison stars, so the two results are not independent.
+- Both surveys observed from the same site. The measurements are on different nights and in two different filters.
+- Unstable comparison stars limit the weight of the ATLAS forced photometry. In its latest reduction an earlier night rose more than 17 December did. The direct measurement uses the same four images with other comparison stars, so the two results are not independent.
 - The centroid measurements span roughly 2015-2020. Extrapolation to December 2026 magnifies small errors in proper motion. Omitting one 180-day group at a time gives minimum separations of about 0.3-6.6 mas across the two centroid models. This is a sensitivity check, not a confidence interval.
 - The image model has substantial residuals and shares observations with the centroid analysis. The four trajectories are not independent predictions.
 - The estimated light fractions depend on the interpretation of the background pair. The available Gaia G measurements of A and B are few and unpaired.
@@ -260,15 +277,15 @@ Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, 
 
 | File | Contents |
 |---|---|
-| `measurements.csv` | The three observing times, exposure counts and results of both analyses. For ATLAS this file holds the forced photometry |
+| `measurements.csv` | Observing times, exposure counts and results for five nights. Claude's ATLAS forced-photometry values are in percentage points. The ASAS-SN and ChatGPT values are in percent. The columns `claude_unit` and `chatgpt_unit` state this for each row |
 | `asassn_nightly.csv` | Nightly ASAS-SN measurements and historical comparison, with the scatter of all nights in the errors |
 | `asassn_nightly.py` | ASAS-SN nightly calculation. Run `python3 asassn_nightly.py asassn_export.csv` |
 | `asassn_twilight.py`, `asassn_twilight.txt` | Scatter on earlier twilight nights, used for the uncertainties of 18 and 21 December |
-| `asassn_export.csv` | The ASAS-SN export used here, downloaded on 24 December 2026 |
+| `asassn_export.csv` | The ASAS-SN export used here, downloaded on 1 January 2027 |
 | `asassn_field_stars.csv` | The comparison stars on 18 and 21 December, by Sky Patrol source number |
 | `atlas_nights.csv` | ATLAS South Africa, orange, from 60 days before 11 December 2026: target and four comparison stars, in percent relative to the median of the comparison stars (latest reduction) |
-| `atlas_nightly.py` | ATLAS calculation for both accepted reductions |
-| `atlas/latest`, `atlas/first` | The ATLAS forced photometry used: target and four field stars |
+| `atlas_nightly.py` | ATLAS calculation for the three accepted reductions |
+| `atlas/latest`, `atlas/second`, `atlas/first` | The ATLAS forced photometry used: target and four field stars |
 | `atlas_images.py` | Direct measurement of L 106-69 on ATLAS images compared with other nights. Needs NumPy |
 | `atlas_image_fluxes.csv`, `atlas_image_list.csv` | Fluxes measured on 258 orange images of ATLAS South Africa, and the list of images |
 | [METHOD.md](METHOD.md), `nearest_stars.py` | How I compare the star with its 40 nearest neighbours on new images, how the error is estimated, with code and an invented example. It contains no new measurements |
@@ -303,6 +320,8 @@ python3 reproduce.py
 The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
 
 ## Changes
+
+Version 2.7 adds the ATLAS measurement of 27 December and the ASAS-SN measurement of 29 December. Both are consistent with the usual brightness. The forced photometry of 17 December now uses the latest ATLAS reduction and changes from 6.1 ± 1.9 to 7.5 ± 2.6 points. Some explanations are more precise. The direct measurement of 17 December and the ASAS-SN values of 18 and 21 December are unchanged.
 
 Version 2.6.1 has a clearer introduction, lists the direct ATLAS measurement in the tables and explains the error estimate in METHOD.md better. No measurements or models changed.
 
@@ -339,11 +358,11 @@ Changes from version 1.1 to 2.0:
 
 ## Sources and credits
 
-- Klüter et al. (2018), A&A 620, A175. [Predicted astrometric microlensing events from Gaia DR2](https://dc.g-vo.org/amlensing/q2/q/form).
+- Klüter et al. (2018), A&A 620, A175. [Prediction of astrometric microlensing events from Gaia DR2 proper motions](https://doi.org/10.1051/0004-6361/201833978). [Event catalogue](https://dc.g-vo.org/amlensing/q2/q/form).
 - McGill et al. (2020), MNRAS 498, L6. [Published paper](https://academic.oup.com/mnrasl/article/498/1/L6/5865146).
 - Gaia Collaboration, Smart et al. (2021), A&A 649, A6. [The Gaia Catalogue of Nearby Stars](https://doi.org/10.1051/0004-6361/202039498).
 - ESA Gaia mission and Gaia Data Processing and Analysis Consortium (DPAC).
-- ASAS-SN Sky Patrol V3, Shappee et al. (in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48). The original 20 December export used release `85548276addd484b`, serve ID `59a069d24cd114b7`, live update `43debb12c96a4b77`. The export used for the present nightly table includes 27 preliminary rows under live update `2f7333be048ab082`. Live rows may change.
+- ASAS-SN Sky Patrol V3, Shappee et al. (in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48). The original 20 December export used release `85548276addd484b`, serve ID `59a069d24cd114b7`, live update `43debb12c96a4b77`. The export used for the present nightly table includes 45 preliminary rows under live update `3bdfdd8602b15d00`. Live rows may change.
 - ATLAS forced photometry: [Tonry et al. 2018](https://doi.org/10.1088/1538-3873/aabadf), [Smith et al. 2020](https://doi.org/10.1088/1538-3873/ab936e), [Heinze et al. 2018](https://doi.org/10.3847/1538-3881/aae47f) and Shingles et al. 2021, TNS AstroNote 2021-7.
 - OGLE-IV: Udalski, A., Szymański, M. K. and Szymański, G. 2015, Acta Astronomica 65, 1, [paper](https://scixplorer.org/abs/2015AcA....65....1U/abstract). Magnitudes: A. Udalski, private communication, December 2026.
 - TESS: [Ricker et al. 2015](https://doi.org/10.1117/1.JATIS.1.1.014003). QLP light curves: Huang et al. 2020, RNAAS 4, [204](https://doi.org/10.3847/2515-5172/abca2e) and [206](https://doi.org/10.3847/2515-5172/abca2d), and [Kunimoto et al. 2021](https://doi.org/10.3847/2515-5172/ac2ef0). Data from MAST, [doi:10.17909/t9-r086-e880](https://doi.org/10.17909/t9-r086-e880). TIC 341702630.

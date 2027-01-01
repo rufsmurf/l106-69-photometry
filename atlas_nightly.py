@@ -1,6 +1,6 @@
-"""ATLAS orange light of L 106-69 on 17 December 2026, compared with four field stars.
+"""ATLAS orange light of L 106-69 on 17 and 27 December 2026, compared with four field stars.
 
-Usage: python3 atlas_nightly.py            reads atlas/latest and atlas/first and prints the results for both
+Usage: python3 atlas_nightly.py            reads atlas/latest, atlas/second and atlas/first and prints the results for all three
        python3 atlas_nightly.py --table    prints atlas_nights.csv (latest reduction)
 The input files are ATLAS forced photometry results on the reduced (not the difference) images. Needs NumPy.
 Method: station 03a (South Africa), filter o, err = 0, flux/error > 100, positive flux, sky > 17, 1.6 < maj < 5.
@@ -46,7 +46,7 @@ def change(W, k):
     return (W[k]-np.median(z), np.std(z, ddof=1), np.median(z)) if len(z) >= 3 else None
 
 
-for name in ('latest', 'first'):
+for name in ('latest', 'second', 'first'):
     S = {s: nights(HERE/'atlas'/name/(s+'.txt')) for s in ['target']+FIELD}
     W = excess(S['target'], [S[s] for s in FIELD])
     if '--table' in sys.argv:
@@ -66,5 +66,5 @@ for name in ('latest', 'first'):
     print('  %d earlier nights treated in the same way: largest %+.2f points' % (len(earlier), max(earlier)))
     for s in FIELD:
         V = excess(S[s], [S[o] for o in ['target']+FIELD if o != s]); old = [c[0] for k in V if k < EVENT for c in [change(V, k)] if c]
-        print('  field star %s: %+.2f points on the same night, earlier nights %+.1f to %+.1f'
-              % (s, change(V, max(k for k in V))[0], min(old), max(old)))
+        print('  field star %s: %s points, earlier nights %+.1f to %+.1f'
+              % (s, ', '.join('MJD %d %+.2f' % (k, change(V, k)[0]) for k in sorted(V) if k >= EVENT), min(old), max(old)))
