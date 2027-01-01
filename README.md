@@ -1,12 +1,12 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 27 December 2026 | Version 2.5 | Preliminary observing note**
+**Rufus Krauss | 1 January 2027 | Version 2.6 | Preliminary observing note**
 
-ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. On 17 December the ATLAS orange flux relative to field stars rose by 6.1 ± 1.9 percentage points, corresponding to a relative increase of 6.0%.
+ASAS-SN recorded **29.8 ± 7.7% extra light in g on 18 December and 13.6 ± 5.1% on 21 December**. My own measurement of the four ATLAS orange images of 17 December gives **6.1 ± 1.4% extra light**. The ATLAS forced photometry of the same images agrees.
 
 **The December microlensing hypothesis involves three stars.** L 106-69 is the nearby red dwarf that would act as the lens. Far behind it there are probably two stars close together on the sky, called A and B below. The pair is supported by individual Gaia measurements but is not proven.
 
-I suspect that L 106-69 passed almost directly in front of star A and magnified its light. In this interpretation, star B was too far from the lens on the sky to be magnified noticeably. Four fits to Gaia DR4 epoch data, which all assume that A and B are two separate stars, place L 106-69 closest to A on 17–18 December.
+If they are two stars, L 106-69 may have passed almost directly in front of star A and magnified its light. In this interpretation, star B was too far from the lens on the sky to be magnified noticeably. Four fits to Gaia DR4 epoch data, which all assume that A and B are two separate stars, place L 106-69 closest to A on 17–18 December.
 
 The timing and the measured increases are consistent with some of the lens models. A flare, other variability of the red dwarf or photometric errors remain possible.
 
@@ -118,9 +118,9 @@ The star with the largest increase on 21 December had an uncertainty of 13 perce
 
 ### ATLAS
 
-ATLAS provides weaker support. The target is close to saturation at magnitude 12.8 in orange. Its measurement position is also fixed on the background object.
+Two analyses of the same four exposures show extra light. Neither establishes microlensing. The target is bright, at magnitude 12.8 in orange, and the position of the ATLAS forced photometry is fixed on the background object.
 
-Four exposures were available on 17 December. The target is divided by the median of four field stars, each first divided by its own median before 11 December. On 17 December this gives +8.8%, against a median of +2.7% on the five nights in the preceding 60 days. The difference is 6.1 percentage points. The uncertainty of 1.9 points is the scatter of those five nights. Among 44 earlier nights treated in the same way, the largest difference was 4.1 points. `atlas_nightly.py` repeats the calculation for both accepted reductions.
+**Forced photometry.** Four exposures were available on 17 December. The target is divided by the median of four field stars, each first divided by its own median before 11 December. On 17 December this gives +8.8%, against a median of +2.7% on the five nights in the preceding 60 days. The difference is 6.1 percentage points. The uncertainty of 1.9 points is the scatter of those five nights. Among 44 earlier nights treated in the same way, the largest difference was 4.1 points. `atlas_nightly.py` repeats the calculation for both accepted reductions.
 
 ATLAS processed the same observations three times. One result was discarded because 5-9% of the measurements failed. The two accepted reductions gave increases of 6.8 and 6.1 points in the primary analysis. The target measurements on 17 December were identical in both reductions. The difference came from the comparison stars.
 
@@ -129,6 +129,8 @@ ATLAS processed the same observations three times. One result was discarded beca
 - In the latest reduction the other two differed by +7.9 and -5.2 points. Both also had outliers beyond -20 points on earlier nights.
 
 ChatGPT used the first accepted reduction for its separate calculation. These reductions are repeated measurements of the same images.
+
+**Direct measurement on the images.** I also measured the four ATLAS images of 17 December directly, without the ATLAS photometry, and compared L 106-69 with up to 40 of the nearest suitable stars on each image. The unresolved light was 6.1 ± 1.4% brighter than normal. All four images show the increase. None of the 54 other nights with the same telescope reached it; the highest was 2.3%. The peak pixels were at 23-29% of the saturation level given in the image headers. A joint correction for airmass, image sharpness, sky level, camera position and slow variations lowers the value to 4.5%. The increase does not show by itself whether it was microlensing or a flare. `atlas_images.py` repeats a second, separate calculation that gives 6.2%. The tables on this page still use the ATLAS forced photometry.
 
 ### OGLE
 
@@ -211,7 +213,7 @@ The epoch data favour two stars. Gaia recorded more than one peak in 30 of the 3
 - Both ASAS-SN nights were observed in twilight. The earlier twilight nights show more scatter than dark nights. A colour-dependent twilight effect specific to these two nights cannot be excluded.
 - There is no good ASAS-SN night between 30 August and 18 December 2026. The onset of the brightening is therefore poorly constrained.
 - Both surveys observed from the same site. The three measurements are on different nights and in two different filters.
-- The ATLAS comparison stars and the proximity to saturation limit the weight of the orange measurement.
+- Unstable comparison stars limit the weight of the ATLAS forced photometry. The direct measurement uses the same four images with other comparison stars, so the two results are not independent.
 - The centroid measurements span roughly 2015-2020. Extrapolation to December 2026 magnifies small errors in proper motion. Omitting one 180-day group at a time gives minimum separations of about 0.3-6.6 mas across the two centroid models. This is a sensitivity check, not a confidence interval.
 - The image model has substantial residuals and shares observations with the centroid analysis. The four trajectories are not independent predictions.
 - The estimated light fractions depend on the interpretation of the background pair. The available Gaia G measurements of A and B are few and unpaired.
@@ -241,6 +243,9 @@ Please retain exposure midpoints in UTC, filter, relative fluxes or magnitudes, 
 | `atlas_nights.csv` | ATLAS South Africa, orange, from 60 days before 11 December 2026: target and four comparison stars, in percent relative to the median of the comparison stars (latest reduction) |
 | `atlas_nightly.py` | ATLAS calculation for both accepted reductions |
 | `atlas/latest`, `atlas/first` | The ATLAS forced photometry used: target and four field stars |
+| `atlas_images.py` | Direct measurement of L 106-69 on ATLAS images compared with other nights. Needs NumPy |
+| `atlas_image_fluxes.csv`, `atlas_image_list.csv` | Fluxes measured on 258 orange images of ATLAS South Africa, and the list of images |
+| [METHOD.md](METHOD.md), `nearest_stars.py` | How I compare the star with its 40 nearest neighbours on new images, with code and an invented example. It contains no new measurements |
 | `lens_models.py` | Expected light changes for the four trajectories. Reads the ZIP and `measurements.csv`. Needs NumPy and Astropy |
 | `lens_models.csv` | Best-fit closest approaches and predicted excesses from 4,000 draws |
 | `visit.csv` | Individual ASAS-SN exposures on 18 December and supplied reference levels |
@@ -272,6 +277,8 @@ python3 reproduce.py
 The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
 
 ## Changes
+
+Version 2.6 adds a direct measurement of the ATLAS images of 17 December and a page about the method. The wording about the lens is more cautious. No earlier measurements or models changed.
 
 Version 2.5 adds OGLE-IV photometry of the background object and the blend. No earlier measurements or models changed.
 
