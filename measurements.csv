@@ -1,6 +1,6 @@
 date_utc,jd_utc,survey,band,exposures,excess_claude,error_claude,claude_unit,excess_chatgpt,error_chatgpt,chatgpt_unit
 2026-12-17 01:52,2461391.57803,ATLAS South Africa,o,4,7.5,2.6,percentage points,6.5,3.0,percent
-2026-12-18 02:20,2461392.59739,ASAS-SN,g,8,29.8,7.7,percent,21.2,10.9,percent
-2026-12-21 02:08,2461395.58890,ASAS-SN,g,9,13.6,5.1,percent,10.2,3.6,percent
+2026-12-18 02:20,2461392.59739,ASAS-SN,g,8,29.8,7.7,percent,24.0,11.3,percent
+2026-12-21 02:08,2461395.58890,ASAS-SN,g,9,13.6,5.1,percent,12.6,3.0,percent
 2026-12-27 01:57,2461401.58138,ATLAS South Africa,o,3,0.8,2.6,percentage points,0.6,3.0,percent
 2026-12-29 01:58,2461403.58165,ASAS-SN,g,8,3.0,4.7,percent,2.6,5.5,percent

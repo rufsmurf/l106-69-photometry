@@ -1,6 +1,6 @@
 # L 106-69 (LHS 2757) | Possible microlensing in December 2026
 
-**Rufus Krauss | 2 January 2027 | Version 2.7 | Preliminary observing note**
+**Rufus Krauss | 2 January 2027 | Version 2.7.1 | Preliminary observing note**
 
 ## What was seen?
 
@@ -53,14 +53,14 @@ The passage itself was not a new prediction. The same day, a literature check sh
 
 ## Measurements
 
-The ASAS-SN values are increases in the combined, unresolved light over its reference level. For 17 December ATLAS appears twice, for the same four exposures. The direct measurement on the images is the main result and is a relative increase. Claude's forced-photometry results are differences in percentage points (pp) between normalised fluxes. The differences of 7.5 and 0.8 points correspond to relative increases of 7.4% and 0.8%. ChatGPT's results are reported as relative increases. The two columns use the same underlying observations. Exposure counts refer to Claude's analysis. For 18 and 21 December, the ChatGPT column retains the ASAS-SN estimates published in version 2.6.1. The ChatGPT results are listed for comparison, without reproduction scripts. The ASAS-SN scripts start from the exported light curve, `atlas_nightly.py` from the forced-photometry measurements, and `atlas_images.py` from the extracted aperture fluxes. The original image extraction is not repeated here. For the direct measurement, the uncertainty of 1.2% combines in quadrature the 0.9% scatter across 54 other nights and the 0.8% scatter among 59 quiet field stars on 17 December. The 6.1 ± 1.4% at the top of this page is the ChatGPT value, which has the larger uncertainty.
+The ASAS-SN values are increases in the combined, unresolved light over its reference level. For 17 December ATLAS appears twice, for the same four exposures. The direct measurement on the images is the main result and is a relative increase. Claude's forced-photometry results are differences in percentage points (pp) between normalised fluxes. The differences of 7.5 and 0.8 points correspond to relative increases of 7.4% and 0.8%. ChatGPT's results are reported as relative increases. The two columns use the same underlying observations. Exposure counts refer to Claude's analysis. For 18 and 21 December, ChatGPT's check of 30 December is listed. Its earlier check of 24 December, published up to version 2.7, gave +21.2 ± 10.9% and +10.2 ± 3.6% from the same ASAS-SN measurements. Both checks used five exposures on 18 December and nine on 21 December. The earlier check used separate reference levels for sharper and less sharp images from each camera. The later check used one reference level per camera. This accounts for most of the change in the estimated brightness. The later check also used different weights and a different method to estimate the uncertainties. The results agree within their uncertainties. The ChatGPT results are listed for comparison, without reproduction scripts. The ASAS-SN scripts start from the exported light curve, `atlas_nightly.py` from the forced-photometry measurements, and `atlas_images.py` from the extracted aperture fluxes. The original image extraction is not repeated here. For the direct measurement, the uncertainty of 1.2% combines in quadrature the 0.9% scatter across 54 other nights and the 0.8% scatter among 59 quiet field stars on 17 December. The 6.1 ± 1.4% at the top of this page is the ChatGPT value, which has the larger uncertainty.
 
 | Date and time (UTC) | Survey | Filter | Exposures | Claude | ChatGPT |
 |---|---|---|---:|---:|---:|
 | 17 Dec 2026 01:52 | ATLAS South Africa, measured on the images | o | 4 | +6.2 ± 1.2% | +6.1 ± 1.4% |
 | 17 Dec 2026 01:52 | ATLAS South Africa, forced photometry | o | 4 | +7.5 ± 2.6 pp | +6.5 ± 3.0% |
-| 18 Dec 2026 02:20 | ASAS-SN | g | 8 | +29.8 ± 7.7% | +21.2 ± 10.9% |
-| 21 Dec 2026 02:08 | ASAS-SN | g | 9 | +13.6 ± 5.1% | +10.2 ± 3.6% |
+| 18 Dec 2026 02:20 | ASAS-SN | g | 8 | +29.8 ± 7.7% | +24.0 ± 11.3% |
+| 21 Dec 2026 02:08 | ASAS-SN | g | 9 | +13.6 ± 5.1% | +12.6 ± 3.0% |
 | 27 Dec 2026 01:57 | ATLAS South Africa, forced photometry | o | 3 | +0.8 ± 2.6 pp | +0.6 ± 3.0% |
 | 29 Dec 2026 01:58 | ASAS-SN | g | 8 | +3.0 ± 4.7% | +2.6 ± 5.5% |
 
@@ -225,7 +225,7 @@ Model entries give relative increases in percent, with the median and the 16th-8
 | 3 | 3.1 (2.0-5.1) | 10.8 (7.1-16.5) | 4.5 (3.1-6.8) | 0.2 (0.1-0.2) | 0.3 (0.2-0.4) |
 | 4 | 2.5 (1.7-3.8) | 8.0 (5.4-11.9) | 3.4 (2.3-5.1) | 0.1 (0.1-0.2) | 0.2 (0.2-0.3) |
 | Measured, Claude | 6.2 ± 1.2; FP 7.5 ± 2.6 pp | 29.8 ± 7.7 | 13.6 ± 5.1 | FP 0.8 ± 2.6 pp | 3.0 ± 4.7 |
-| Measured, ChatGPT | 6.1 ± 1.4; FP 6.5 ± 3.0 | 21.2 ± 10.9 | 10.2 ± 3.6 | FP 0.6 ± 3.0 | 2.6 ± 5.5 |
+| Measured, ChatGPT | 6.1 ± 1.4; FP 6.5 ± 3.0 | 24.0 ± 11.3 | 12.6 ± 3.0 | FP 0.6 ± 3.0 | 2.6 ± 5.5 |
 
 Models 1 and 2 agree best with the observations of 17, 18 and 21 December. Model 4 agrees least well. All four agree with the later two nights, which therefore do not separate the models. The comparison was made retrospectively.
 
@@ -320,6 +320,8 @@ python3 reproduce.py
 The calculation requires NumPy, SciPy and Astropy. Compare the output with `result.txt`. The image comparison starts from fitted positions in the supplied tables. The package does not repeat the underlying pixel extraction or calibration.
 
 ## Changes
+
+Version 2.7.1 lists ChatGPT's later check of the ASAS-SN values of 18 and 21 December: 24.0 ± 11.3% and 12.6 ± 3.0%, instead of 21.2 ± 10.9% and 10.2 ± 3.6%. The measurements themselves, Claude's values and the lens models are unchanged.
 
 Version 2.7 adds the ATLAS measurement of 27 December and the ASAS-SN measurement of 29 December. Both are consistent with the usual brightness. The forced photometry of 17 December now uses the latest ATLAS reduction and changes from 6.1 ± 1.9 to 7.5 ± 2.6 points. Some explanations are more precise. The direct measurement of 17 December and the ASAS-SN values of 18 and 21 December are unchanged.
 
